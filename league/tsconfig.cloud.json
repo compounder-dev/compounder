@@ -1,0 +1,5 @@
+{
+ "extends":"./tsconfig.json",
+ "compilerOptions":{"target":"ES2023","lib":["ES2023","DOM"],"types":["node"],"allowJs":true,"checkJs":false},
+ "include":["cloud/**/*.ts","src/globals.d.ts"]
+}

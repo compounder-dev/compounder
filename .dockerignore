@@ -8,3 +8,6 @@ contracts/lib
 .git
 play/node_modules
 play/dist
+
+research
+league/

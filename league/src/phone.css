@@ -1,0 +1,725 @@
+html,
+body {
+  margin: 0;
+  color-scheme: light;
+  background: #f4f3ef;
+}
+#league {
+  --safeB: env(safe-area-inset-bottom, 0px);
+  --safeT: env(safe-area-inset-top, 0px);
+  --navH: 66px;
+  --navGap: max(12px, var(--safeB));
+  --lift-space: calc(var(--navH) + var(--navGap) + 12px);
+  max-width: none;
+}
+#league .frame {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  margin: auto;
+}
+#league #scroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scroll-padding-block: 12px var(--lift-space);
+}
+#league .tabs {
+  flex: none;
+}
+#league dialog {
+  width: min(calc(100% - 18px), 492px);
+  max-height: calc(100dvh - var(--safeT) - var(--safeB) - 29px);
+  padding-bottom: 25px;
+  bottom: max(9px, var(--safeB));
+}
+#league .passView {
+  min-height: 100dvh;
+  padding-top: calc(35px + var(--safeT));
+  padding-bottom: calc(26px + var(--safeB));
+}
+#league .boot {
+  min-height: 100dvh;
+  background: var(--paper);
+  gap: 5px;
+}
+@media (max-width: 909px) {
+  #league {
+    max-width: 580px;
+    --pad: clamp(16px, 5.1vw, 26px);
+  }
+  #league .frame {
+    background: var(--paper);
+  }
+  #league #scroll:not(:has(.passView)) {
+    padding-bottom: var(--lift-space);
+  }
+  #league #scroll.hasMarket {
+    padding-bottom: calc(var(--lift-space) + 72px);
+    scroll-padding-bottom: calc(var(--lift-space) + 72px);
+  }
+  #league .tabs {
+    position: absolute;
+    inset: auto 12px var(--navGap);
+    height: var(--navH);
+    z-index: 6;
+  }
+  #league .tabs button {
+    min-height: 0;
+  }
+  #league .toast {
+    bottom: var(--lift-space);
+  }
+  #league .dock {
+    bottom: calc(var(--lift-space) - 4px);
+  }
+  #league .frame:has(.dock) .toast {
+    bottom: calc(var(--lift-space) + 68px);
+  }
+  #league .frame:has(.tabs):after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--lift-space) + 14px);
+    background: linear-gradient(0deg, #faf9f6 0, #faf9f6bf 37%, transparent);
+    pointer-events: none;
+    z-index: 3;
+  }
+  #league .tabs button.current {
+    color: #8c2b09;
+  }
+  #league .tabs button {
+    gap: 2px;
+  }
+}
+@media (min-width: 581px) and (max-width: 909px) {
+  #league .frame {
+    box-shadow: 0 0 45px #651e0a18;
+  }
+}
+@media (max-width: 360px) {
+  #league .tabs {
+    inset-inline: 7px;
+    --rim: 4px;
+  }
+  #league .tabs button {
+    font-size: 10.6px;
+  }
+  #league .todayTabs button {
+    letter-spacing: -0.35px;
+  }
+  #league .heroBar .brand {
+    font-size: 21px;
+  }
+  #league .playfriends {
+    padding-inline: 10px;
+  }
+  #league .heroBar {
+    min-height: 57px;
+  }
+  #league .heroBar .playfriends > span {
+    max-width: 76px;
+  }
+  #league .mast .limeBtn {
+    font-size: 15px;
+  }
+}
+/* Short windows include phones with the browser bars visible. Preserve
+   the hit targets and give the actions room above the floating controls. */
+@media (max-height: 770px) and (max-width: 909px) {
+  #league .morning {
+    padding-bottom: 10px;
+  }
+  #league .heroBar {
+    min-height: 54px;
+  }
+  #league :is(.dealView, .operator) {
+    padding-top: 12px;
+  }
+  #league .dealKicker {
+    margin-bottom: 7px;
+  }
+  #league .pitcher,
+  #league .operator .pitcher {
+    margin: 4px 0 9px;
+  }
+  #league .pitcher h1 {
+    font-size: 28px;
+  }
+  #league .pitcher .assetLogo {
+    max-width: 46px;
+    max-height: 46px;
+  }
+  #league .dealView h2 {
+    font-size: 23px;
+  }
+  #league .aboutDeal,
+  #league .operator .requestLine {
+    font-size: 15px;
+    margin: 6px 0 9px;
+    line-height: 1.33;
+  }
+  #league .pairMetrics {
+    padding: 8px 0;
+    margin: 6px 0 11px;
+  }
+  #league .pairMetrics b {
+    font-size: 24px;
+  }
+  #league .termSheet {
+    padding: 12px 16px;
+  }
+  #league .termSheet .bidNum {
+    font-size: 35px;
+    margin: 3px 0 1px;
+  }
+  #league .termSheet .primary {
+    margin: 8px 0 0;
+    min-height: 45px;
+  }
+  #league .economics {
+    margin: 10px 0 12px;
+    padding-top: 10px;
+  }
+  #league .marginBar {
+    height: 16px;
+    margin: 8px 0;
+  }
+  #league .bidSlip {
+    padding: 14px 16px;
+  }
+  #league .dealTerms {
+    padding: 10px 0 7px;
+  }
+  #league .bidSlip .runAction {
+    margin-top: 10px;
+  }
+}
+@media (max-height: 700px) and (max-width: 909px) {
+  #league {
+    --navH: 57px;
+    --navGap: max(6px, var(--safeB));
+  }
+  #league .tabs button {
+    font-size: 10.75px;
+  }
+  #league .tabs svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Desktop has a fixed navigation row, a contextual left column and a
+   readable width for market data. Keep the existing scroll root so opening
+   a detail sheet or changing games preserves the same behaviour on phones. */
+@media (min-width: 910px) {
+  #league {
+    --bar-height: clamp(86px, 12.5dvh, 117px);
+    --space: clamp(18px, 2.5vw, 36px);
+    --pad: clamp(24px, 2.6vw, 39px);
+    --side: clamp(318px, 32vw, 392px);
+    --content: min(1100px, 93vw);
+    --start: clamp(12px, 2dvh, 27px);
+    --edge-page: calc((100% - var(--content)) / 2);
+    --safeT: 0px;
+    font-size: 16px;
+  }
+  #league .frame {
+    position: relative;
+  }
+  #league .appBar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    min-height: var(--bar-height);
+    width: var(--content);
+    flex: none;
+    margin: 0 auto;
+  }
+  #league .desktopBrand {
+    display: inline-flex;
+    justify-self: start;
+  }
+  #league .desktopBrand .brand {
+    font-size: clamp(22px, 2vw, 28px);
+    gap: 6px;
+  }
+  #league .desktopBrand .brand svg {
+    width: 1.08em;
+    height: 1em;
+  }
+  #league .desktopActions {
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  #league .desktopActions .playfriends {
+    min-height: 44px;
+    padding-inline: 18px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  #league .tabs {
+    height: 58px;
+    --rim: 5px;
+    width: clamp(480px, 48vw, 600px);
+  }
+  #league .tabs button {
+    min-height: 0;
+    flex-direction: row;
+    gap: 7px;
+    font-size: clamp(13px, 1.15vw, 15px);
+  }
+  #league .tabs button svg {
+    width: 20px;
+  }
+  #league .heroBar {
+    display: none;
+  }
+  #league .heroBar.contextBar {
+    display: flex;
+    min-height: 42px;
+    justify-content: flex-end;
+    margin-bottom: 9px;
+  }
+  #league .heroBar.contextBar button:first-child,
+  #league .raceHero .brand {
+    display: none;
+  }
+  #league .raceHero .spread:first-of-type {
+    justify-content: flex-end;
+  }
+  #league .raceHero button:has(.brand) {
+    display: none;
+  }
+  #league #scroll {
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+    gap: var(--space);
+    padding: var(--start) var(--edge-page) 32px;
+    scroll-padding-top: var(--start);
+  }
+  #league #scroll:has(.passView) {
+    display: block;
+    padding: 0 var(--edge-page);
+  }
+  #league #scroll > .passView {
+    min-height: 92dvh;
+    max-width: 620px;
+    margin: auto;
+    border-radius: 36px;
+  }
+  #league .raceView {
+    display: contents;
+  }
+  #league #scroll > :is(.draftHead, .bill, .mast),
+  #league .raceHero {
+    position: sticky;
+    top: 0;
+    grid-column: 1;
+    min-width: 0;
+  }
+  #league #scroll > .inner:only-child {
+    grid-column: 1 / -1;
+    max-width: 700px;
+    width: 100%;
+    justify-self: center;
+  }
+  #league #scroll > .inner,
+  #league .market,
+  #league .resultBody {
+    grid-column: 2;
+    min-width: 0;
+    padding: var(--pad);
+    border: 1px solid #ffffffb5;
+    border-radius: 36px;
+    background: #ffffffce;
+    box-shadow:
+      var(--edge),
+      0 0 0 0.5px #4025150c,
+      0 2px 4px #44271304,
+      0 13px 40px -21px #39261422;
+  }
+  #league #scroll > .inner > :last-child {
+    margin-bottom: 0;
+  }
+  #league #scroll.hasMarket {
+    padding-bottom: 115px;
+  }
+  #league .mast,
+  #league .bill,
+  #league .raceHero {
+    border-radius: 34px;
+    padding: clamp(20px, 2vw, 29px);
+    box-shadow:
+      var(--edge),
+      0 0 0 0.5px #51372616,
+      0 15px 41px -23px #62341438;
+  }
+  #league .billBody {
+    padding: 0;
+  }
+  #league .billCaption {
+    padding-top: 11px;
+  }
+  #league .bill .fundSlots {
+    gap: 7px;
+  }
+  #league .bill .slot {
+    height: clamp(44px, 4.6vw, 57px);
+  }
+  #league .slot .assetLogo {
+    max-width: 85%;
+    max-height: 85%;
+    aspect-ratio: 1;
+  }
+  #league .dollar {
+    font-size: clamp(42px, 4.6vw, 55px);
+  }
+  #league :is(.morning, .runBill) {
+    padding: clamp(17px, 1.6vw, 23px);
+  }
+  #league .gameHeading {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px 12px 20px;
+    min-height: 141px;
+  }
+  #league .gameHeading:after {
+    position: absolute;
+    content: '';
+    inset: -5px 0 12px auto;
+    width: 34%;
+    background: var(--prism) center/contain no-repeat;
+    filter: drop-shadow(0 9px 7px #a9380b1c);
+    pointer-events: none;
+  }
+  #league .gameHeading h1 {
+    font-size: clamp(42px, 4.2vw, 57px);
+    letter-spacing: -0.04em;
+    margin: 5px 0;
+  }
+  #league .gameHeading .eyebrow {
+    font-size: 12px;
+  }
+  #league .gameHeading small {
+    font-size: 14px;
+    color: #4a2517;
+    font-weight: 540;
+  }
+  #league .todayTabs {
+    --rim: 5px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    border-radius: 24px;
+    touch-action: pan-x pinch-zoom;
+  }
+  #league .todayTabs:before {
+    inset: var(--rim) var(--rim) auto;
+    height: calc((100% - var(--rim) * 2) / var(--count));
+    width: auto;
+    transform: translate3d(0, calc(var(--delta) * 100%), 0);
+    border-radius: 20px;
+  }
+  #league .todayTabs[data-sliding]:before {
+    scale: 1.025;
+    transform-origin: 50% calc(50% + var(--delta) * 100%);
+  }
+  #league .todayTabs button {
+    border-radius: 20px;
+    min-height: clamp(61px, 8.5dvh, 79px);
+    text-align: left;
+    justify-content: flex-start;
+    padding: 9px 16px;
+    gap: 15px;
+    font-size: 18px;
+    font-weight: 630;
+    letter-spacing: -0.03em;
+  }
+  #league .todayTabs button svg {
+    display: block;
+    stroke-width: 1.8;
+  }
+  #league .todayTabs button small {
+    display: block;
+    color: #532f21;
+    font-size: 13px;
+    margin-top: 1px;
+  }
+  #league .todayTabs button .completed {
+    display: flex;
+    margin-left: auto;
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+    color: #19533b;
+    background: #fff9edba;
+    width: 24px;
+    height: 24px;
+  }
+  #league .runBill .labels {
+    margin: 15px 4px 4px;
+  }
+  #league .runScores {
+    padding-inline: 5px;
+  }
+  #league .runScores b {
+    font-size: clamp(22px, 2.5vw, 30px);
+  }
+  #league .runScores small {
+    font-size: 12.5px;
+  }
+  #league .runSteps {
+    gap: 5px;
+  }
+  #league .runSteps > span {
+    gap: 1px;
+  }
+  #league .mast .smallRole {
+    margin-top: 0;
+  }
+  #league .mast h1 {
+    font-size: clamp(36px, 3.4vw, 44px);
+  }
+  #league .mast p {
+    font-size: 16px;
+    max-width: 85%;
+    text-wrap: pretty;
+  }
+  #league .mast .limeBtn {
+    margin-top: 26px;
+    min-height: 49px;
+    padding-inline: 20px;
+  }
+  #league .dealKicker {
+    margin-bottom: 23px;
+  }
+  #league .dealKicker small {
+    font-size: 14px;
+  }
+  #league .pitcher {
+    margin-bottom: 22px;
+    gap: 15px;
+  }
+  #league .pitcher h1 {
+    font-size: clamp(32px, 3.1vw, 42px);
+  }
+  #league .dealView h2 {
+    font-size: clamp(25px, 2.25vw, 33px);
+  }
+  #league .dealView .aboutDeal,
+  #league .operator .requestLine {
+    font-size: 17px;
+    line-height: 1.47;
+    max-width: 57ch;
+    text-wrap: pretty;
+  }
+  #league .pairMetrics {
+    margin: 21px 0;
+    padding-block: 17px;
+  }
+  #league .pairMetrics b {
+    font-size: 32px;
+  }
+  #league .pairMetrics small {
+    font-size: 14px;
+  }
+  #league .termSheet {
+    padding: 24px;
+  }
+  #league .termSheet .primary {
+    margin: 18px 0 0;
+    padding-inline: 22px;
+    min-height: 51px;
+  }
+  #league .termSheet .priceDial {
+    margin-top: 9px;
+  }
+  #league .marketRow {
+    min-height: 75px;
+  }
+  #league .filters {
+    margin: 18px 0 12px;
+  }
+  #league .filters button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  #league .bodyHeading h1 {
+    font-size: 33px;
+  }
+  #league .market .rowName strong {
+    font-size: 17px;
+  }
+  #league .rowPrice b {
+    font-size: 17px;
+  }
+  #league .market .rowName small,
+  #league .rowPrice small {
+    font-size: 13px;
+  }
+  #league .market .footnote {
+    margin-bottom: 0;
+  }
+  #league .dock {
+    bottom: 26px;
+    left: calc(var(--edge-page) + var(--side) + var(--space) + var(--pad));
+    right: calc(var(--edge-page) + var(--pad));
+    padding-left: 24px;
+  }
+  #league .toast {
+    bottom: 26px;
+  }
+  #league .frame:has(.dock) .toast {
+    bottom: 108px;
+  }
+  #league .five h1 {
+    font-size: clamp(28px, 2.6vw, 36px);
+    margin: 16px 0 12px;
+  }
+  #league .dealt {
+    gap: 18px;
+    margin-top: 23px;
+  }
+  #league .cardArt {
+    height: 138px;
+  }
+  #league .cardCopy {
+    padding: 20px 19px 16px;
+    gap: 9px;
+  }
+  #league .cardIdea {
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  #league .cardStat {
+    font-size: 13px;
+  }
+  #league .backPick {
+    margin: 0 14px 14px;
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+  #league .traces {
+    opacity: 0.67;
+  }
+  #league .preLinks {
+    margin-top: 16px;
+  }
+  #league .bidSlip {
+    padding: 24px;
+  }
+  #league .economics {
+    margin-block: 21px;
+  }
+  #league .marginParts small {
+    font-size: 13px;
+  }
+  #league .marginParts strong {
+    font-size: 23px;
+  }
+  #league .log h2:first-child {
+    margin-top: 0;
+  }
+  #league dialog {
+    inset: 0;
+    margin: auto;
+    max-height: calc(100dvh - 62px);
+    --pad: 28px;
+  }
+  #league .sheetHead {
+    padding-top: 21px;
+  }
+}
+@media (min-width: 910px) and (max-height: 810px) {
+  #league {
+    --bar-height: 83px;
+    --start: 12px;
+    --pad: 26px;
+  }
+  #league .gameHeading {
+    min-height: 103px;
+    padding: 4px 10px 14px;
+  }
+  #league .gameHeading h1 {
+    font-size: 41px;
+  }
+  #league .todayTabs button {
+    min-height: 60px;
+  }
+  #league .dealKicker {
+    margin-bottom: 16px;
+  }
+  #league .pitcher {
+    margin-bottom: 15px;
+  }
+  #league .pairMetrics {
+    margin: 15px 0;
+    padding-block: 12px;
+  }
+  #league .termSheet {
+    padding: 19px;
+  }
+  #league .termSheet .priceDial {
+    margin-top: 4px;
+  }
+  #league .termSheet .primary {
+    margin-top: 14px;
+  }
+  #league .dealView .aboutDeal {
+    font-size: 16px;
+  }
+  #league .dealView .pitcher h1 {
+    font-size: 34px;
+  }
+  #league .dealView .pairMetrics b {
+    font-size: 28px;
+  }
+  #league .dealView .bidNum {
+    font-size: 43px;
+  }
+  #league .dealView .termSheet {
+    padding-block: 16px;
+  }
+  #league .cardArt {
+    height: 114px;
+  }
+  #league .cardCopy {
+    padding: 16px;
+  }
+  #league .cardIdea {
+    font-size: 15px;
+  }
+  #league .preLinks {
+    margin-top: 9px;
+  }
+  #league .runBill .labels {
+    margin-top: 9px;
+  }
+  #league .runBill:has(.contextBar) .gameHeading {
+    display: none;
+  }
+}
+@media (min-width: 910px) and (max-height: 680px) {
+  #league #scroll > :is(.draftHead, .bill, .mast),
+  #league .raceHero {
+    position: relative;
+    top: 0;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #league #scroll > .inner,
+  #league #scroll > .market,
+  #league #scroll .resultBody {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

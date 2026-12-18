@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Compounder · Private league</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <meta name="theme-color" content="#fff5e9">
+    <link rel="icon" href="/icon.svg">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="preload" as="font" href="/bricolage-grotesque.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/archivo.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="/compounder.webp" fetchpriority="high">
+    <style>/* ENTRY_STYLES */</style>
+  </head>
+  <body class="gate" data-page="signin">
+    <div class="spectrum" aria-hidden="true"><i></i><i></i></div>
+    <header class="top">
+      <div class="signature">
+        <svg viewBox="0 0 32 28" aria-hidden="true" width="34" height="30">
+          <path fill="currentColor" d="M.5 17 10 1h21.5l-3.6 6.2H13.8L5 22.4zM6.5 25l8.8-15h11l-3.6 6.2h-4L16 20.8h11L23.3 27H7.8z"/>
+        </svg>
+        compounder
+      </div>
+      <button type="button" class="guide lens" aria-haspopup="dialog" aria-controls="guide">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke-linejoin="round" d="m10 8 6 4-6 4z"/>
+        </svg>
+        How to play
+      </button>
+    </header>
+    <main>
+      <div class="exhibit">
+        <div class="prism" aria-hidden="true">
+          <img src="/compounder.webp" alt="" width="1240" height="1120" fetchpriority="high" draggable="false">
+        </div>
+        <p class="tagline">Back a startup.<br>Beat your mates.</p>
+      </div>
+      <section class="panel" aria-labelledby="title">
+        <div class="intro">
+          <h1 id="title" tabindex="-1">Welcome back.</h1>
+          <p id="lead">Sign in to your private league.</p>
+        </div>
+        <form method="post" action="/api/auth"></form>
+        <div role="alert" id="err"></div>
+        <div id="choices"></div>
+        <noscript>Enable JavaScript to sign in.</noscript>
+      </section>
+    </main>
+    <dialog id="guide" class="panel" aria-labelledby="guide-title">
+      <div class="overline">
+        <span>Fantasy league</span>
+        <button type="button" aria-label="Close" class="close lens" autofocus>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <h2 id="guide-title">How to play</h2>
+      <p>Play solo or challenge a friend. Your first daily game counts in the league. Practise as much as you like.</p>
+      <ul>
+        <li><strong>Price it</strong><span>Name your price for a startup, then reveal what investors actually paid.</span></li>
+        <li><strong>Run it</strong><span>Take the CEO’s seat. See which of three deals makes the most profit.</span></li>
+        <li><strong>Daily Five</strong><span>Pick a winner in five matchups. Steal one win back if you get it wrong.</span></li>
+        <li><strong>One Move</strong><span>Keep your five stocks or swap one. Find out how it went after the next full trading session.</span></li>
+      </ul>
+      <p class="fine">Play with fantasy money. No entry fees, cash prizes or wallet required.</p>
+      <button type="button" class="commit">Got it</button>
+    </dialog>
+    <script src="/join.js"></script>
+  </body>
+</html>

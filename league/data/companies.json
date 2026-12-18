@@ -1,0 +1,549 @@
+[
+  {
+    "id": "NVDA",
+    "name": "NVIDIA",
+    "sector": "AI chips",
+    "blurb": "From graphics cards to entire AI factories.",
+    "angle": "Track how much of sales depends on data centres. A small handful of buyers can move the whole business.",
+    "icon": "nvidia",
+    "bg": "#11170F",
+    "fg": "#96D727",
+    "quote": "https://finance.yahoo.com/quote/NVDA/history/"
+  },
+  {
+    "id": "TSLA",
+    "name": "Tesla",
+    "sector": "EVs & energy",
+    "blurb": "Cars, charging and grid batteries.",
+    "angle": "Deliveries can beat production by selling old inventory. Check both numbers.",
+    "icon": "tesla",
+    "bg": "#E42232",
+    "fg": "#fff",
+    "quote": "https://finance.yahoo.com/quote/TSLA/history/"
+  },
+  {
+    "id": "AMD",
+    "name": "AMD",
+    "sector": "AI chips",
+    "blurb": "A challenger in the market for AI accelerators.",
+    "angle": "A GPU order and revenue booked on delivery are different milestones.",
+    "icon": "amd",
+    "bg": "#18181d",
+    "fg": "#FFFFFF",
+    "quote": "https://finance.yahoo.com/quote/AMD/history/"
+  },
+  {
+    "id": "PLTR",
+    "name": "Palantir",
+    "sector": "Data & AI",
+    "blurb": "Software for governments and businesses.",
+    "angle": "If the commercial side grows faster, a government spending freeze matters less.",
+    "icon": "palantir",
+    "bg": "#15202B",
+    "fg": "#FFFFFF",
+    "quote": "https://finance.yahoo.com/quote/PLTR/history/"
+  },
+  {
+    "id": "RKLB",
+    "name": "Rocket Lab",
+    "sector": "Space",
+    "blurb": "Builds spacecraft and sells launches.",
+    "angle": "One delayed launch can move revenue into a different quarter. Watch the backlog turn into actual sales.",
+    "icon": "rocketlab",
+    "bg": "#202029",
+    "fg": "#FFFFFF",
+    "quote": "https://finance.yahoo.com/quote/RKLB/history/"
+  },
+  {
+    "id": "MU",
+    "name": "Micron",
+    "sector": "Memory",
+    "blurb": "Fast memory to keep AI chips busy.",
+    "angle": "Memory prices move in cycles. How much new supply is coming?",
+    "icon": "micron",
+    "bg": "#003895",
+    "fg": "#FFFFFF",
+    "quote": "https://finance.yahoo.com/quote/MU/history/"
+  },
+  {
+    "id": "TSM",
+    "name": "TSMC",
+    "sector": "Chipmaking",
+    "blurb": "Manufactures chips for other designers.",
+    "angle": "An expensive factory earns its keep only when enough production slots sell.",
+    "icon": "tsmc",
+    "bg": "#fff",
+    "fg": "#C92127",
+    "quote": "https://finance.yahoo.com/quote/TSM/history/"
+  },
+  {
+    "id": "AVGO",
+    "name": "Broadcom",
+    "sector": "AI infrastructure",
+    "blurb": "Custom chips and networking for data centres.",
+    "angle": "If big cloud buyers design their own chips, could a supplier still win?",
+    "icon": "broadcom",
+    "bg": "#C72030",
+    "fg": "#fff",
+    "quote": "https://finance.yahoo.com/quote/AVGO/history/"
+  },
+  {
+    "id": "ASML",
+    "name": "ASML",
+    "sector": "Chipmaking",
+    "blurb": "Machines that print tiny circuits on silicon.",
+    "angle": "Each machine costs a fortune. One delayed order can distort a quarter.",
+    "icon": "asml",
+    "bg": "#1133D5",
+    "fg": "#fff",
+    "quote": "https://finance.yahoo.com/quote/ASML/history/"
+  },
+  {
+    "id": "GOOGL",
+    "name": "Alphabet",
+    "sector": "Search & AI",
+    "blurb": "Search, YouTube and cloud computing.",
+    "angle": "Do AI answers generate enough ad revenue to cover extra computing costs?",
+    "icon": "google",
+    "bg": "#fff",
+    "fg": "#4278e9",
+    "quote": "https://finance.yahoo.com/quote/GOOGL/history/"
+  },
+  {
+    "id": "MSFT",
+    "name": "Microsoft",
+    "sector": "Cloud",
+    "blurb": "Corporate software and cloud computing.",
+    "angle": "Watch how quickly new data centres start generating billable work.",
+    "icon": "microsoft",
+    "bg": "#fff",
+    "fg": "#337fd2",
+    "quote": "https://finance.yahoo.com/quote/MSFT/history/"
+  },
+  {
+    "id": "AMZN",
+    "name": "Amazon",
+    "sector": "Cloud & retail",
+    "blurb": "Retail, logistics and web infrastructure.",
+    "angle": "A small change in cloud margins can matter more than a big jump in shopping volume.",
+    "icon": "amazon",
+    "bg": "#192635",
+    "fg": "#fff",
+    "quote": "https://finance.yahoo.com/quote/AMZN/history/"
+  },
+  {
+    "id": "META",
+    "name": "Meta",
+    "sector": "Social media",
+    "blurb": "AI recommendations sold through advertising.",
+    "angle": "Does a better recommendation turn into another sale for advertisers?",
+    "icon": "meta",
+    "bg": "#fff",
+    "fg": "#0866ff",
+    "quote": "https://finance.yahoo.com/quote/META/history/"
+  },
+  {
+    "id": "COIN",
+    "name": "Coinbase",
+    "sector": "Crypto",
+    "blurb": "A marketplace for trading and storing crypto.",
+    "angle": "Compare trading fees with income earned from subscriptions and services.",
+    "icon": "coinbase",
+    "bg": "#1747f8",
+    "fg": "#fff",
+    "quote": "https://finance.yahoo.com/quote/COIN/history/"
+  },
+  {
+    "id": "CEG",
+    "name": "Constellation",
+    "sector": "Power",
+    "blurb": "Nuclear generation and electricity supply.",
+    "angle": "How much of that future electricity is already sold under long contracts?",
+    "icon": "constellation",
+    "bg": "#D5E5FA",
+    "fg": "#0D3994",
+    "quote": "https://finance.yahoo.com/quote/CEG/history/"
+  },
+  {
+    "id": "COST",
+    "name": "Costco",
+    "sector": "Retail",
+    "blurb": "Members pay to shop in warehouse stores.",
+    "angle": "A renewal is a customer choosing to pay before buying a single item.",
+    "icon": "costco",
+    "bg": "#FFF",
+    "fg": "#df2034",
+    "quote": "https://finance.yahoo.com/quote/COST/history/"
+  },
+  {
+    "id": "SPOT",
+    "name": "Spotify",
+    "sector": "Audio",
+    "blurb": "Subscriptions and advertising fund streaming.",
+    "angle": "How much of a price rise stays with the platform after royalties?",
+    "icon": "spotify",
+    "bg": "#1ED760",
+    "fg": "#111",
+    "quote": "https://finance.yahoo.com/quote/SPOT/history/"
+  },
+  {
+    "id": "GLD",
+    "name": "SPDR Gold",
+    "sector": "Gold trust",
+    "blurb": "A listed trust that holds gold.",
+    "angle": "Gold produces no operating earnings. Its price and the trust’s expenses drive the result.",
+    "icon": "gold",
+    "bg": "#EED59C",
+    "fg": "#62491D",
+    "quote": "https://finance.yahoo.com/quote/GLD/history/"
+  },
+  {
+    "id": "NFLX",
+    "name": "Netflix",
+    "sector": "Media",
+    "blurb": "Sells streaming subscriptions and advertising.",
+    "angle": "How much cash does it spend on new productions to keep subscribers?",
+    "icon": "netflix",
+    "bg": "#18161b",
+    "fg": "#f11927",
+    "quote": "https://finance.yahoo.com/quote/NFLX/history/"
+  },
+  {
+    "id": "ANTH",
+    "name": "Anthropic",
+    "sector": "AI models",
+    "blurb": "Claude for work and code.",
+    "angle": "Will developers keep paying more as individual model calls get cheaper?",
+    "icon": "anthropic",
+    "bg": "#F3A47D",
+    "fg": "#201713",
+    "marks": [
+      {
+        "date": "2025-03-03",
+        "value": 61500,
+        "kind": "Series E",
+        "source": "https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation"
+      },
+      {
+        "date": "2025-09-02",
+        "value": 183000,
+        "kind": "Series F",
+        "source": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation"
+      },
+      {
+        "date": "2026-02-12",
+        "value": 380000,
+        "kind": "Series G",
+        "source": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+      },
+      {
+        "date": "2026-05-28",
+        "value": 965000,
+        "kind": "Series H",
+        "source": "https://www.anthropic.com/news/series-h"
+      }
+    ],
+    "listed": "2026-11-19",
+    "listing": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+  },
+  {
+    "id": "OPEN",
+    "name": "OpenAI",
+    "sector": "AI models",
+    "blurb": "Subscriptions and developer access to AI.",
+    "angle": "Can subscriptions pay the bill for training the next generation of models?",
+    "icon": "openai",
+    "bg": "#1F302C",
+    "fg": "#FFFFFF",
+    "marks": [
+      {
+        "date": "2025-03-31",
+        "value": 300000,
+        "kind": "Funding round",
+        "source": "https://openai.com/index/march-funding-updates/"
+      },
+      {
+        "date": "2026-03-31",
+        "value": 852000,
+        "kind": "Funding round",
+        "source": "https://openai.com/index/accelerating-the-next-phase-ai/"
+      }
+    ]
+  },
+  {
+    "id": "ELVN",
+    "name": "ElevenLabs",
+    "sector": "Voice AI",
+    "blurb": "Software that can speak in your voice.",
+    "angle": "Listen for how much of the voice business gets renewed by companies each year.",
+    "icon": "elevenlabs",
+    "bg": "#202026",
+    "fg": "#FFF",
+    "marks": [
+      {
+        "date": "2025-01-30",
+        "value": 3300,
+        "kind": "Series C",
+        "source": "https://techcrunch.com/2025/01/30/elevenlabs-raises-180-million-in-series-c-funding-at-3-3-billion-valuation/"
+      },
+      {
+        "date": "2026-02-04",
+        "value": 11000,
+        "kind": "Series D",
+        "source": "https://elevenlabs.io/blog/series-d"
+      }
+    ]
+  },
+  {
+    "id": "LOVE",
+    "name": "Lovable",
+    "sector": "App builders",
+    "blurb": "Software built from a conversation.",
+    "angle": "Will people renew after shipping the first version of their app?",
+    "icon": "lovable",
+    "bg": "#FAF8F4",
+    "fg": "#121212",
+    "marks": [
+      {
+        "date": "2025-12-18",
+        "value": 6600,
+        "kind": "Series B",
+        "source": "https://lovable.dev/blog/series-b"
+      },
+      {
+        "date": "2026-08-12",
+        "value": 13300,
+        "kind": "Series C",
+        "source": "https://lovable.dev/blog/series-c"
+      }
+    ]
+  },
+  {
+    "id": "REPL",
+    "name": "Replit",
+    "sector": "App builders",
+    "blurb": "An AI developer with hosting built in.",
+    "angle": "Building an app happens once. Running it can earn money every month.",
+    "icon": "replit",
+    "bg": "#FF7637",
+    "fg": "#1f1410",
+    "marks": [
+      {
+        "date": "2025-09-10",
+        "value": 3000,
+        "kind": "Series C",
+        "source": "https://replit.com/news/funding-announcement-series-c"
+      },
+      {
+        "date": "2026-03-11",
+        "value": 9000,
+        "kind": "Funding round",
+        "source": "https://replit.com/news/funding-announcement"
+      }
+    ]
+  },
+  {
+    "id": "HRVY",
+    "name": "Harvey",
+    "sector": "Legal AI",
+    "blurb": "AI assistants for lawyers.",
+    "angle": "How many lawyers still use it daily after the firm buys the first batch of licences?",
+    "icon": "harvey",
+    "bg": "#292725",
+    "fg": "#FFFFFF",
+    "marks": [
+      {
+        "date": "2025-06-23",
+        "value": 5000,
+        "kind": "Series E",
+        "source": "https://www.harvey.ai/blog/harvey-raises-series-e"
+      },
+      {
+        "date": "2025-12-04",
+        "value": 8000,
+        "kind": "Funding round",
+        "source": "https://www.harvey.ai/blog/andreessen-horowitz-leads-dollar160m-investment-in-harvey"
+      },
+      {
+        "date": "2026-03-25",
+        "value": 11000,
+        "kind": "Growth round",
+        "source": "https://www.harvey.ai/blog/harvey-raises-at-dollar11-billion-valuation-to-scale-agents-across-law-firms-and-enterprises"
+      },
+      {
+        "date": "2026-09-09",
+        "value": 15500,
+        "kind": "Funding round",
+        "source": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence"
+      }
+    ]
+  },
+  {
+    "id": "DECA",
+    "name": "Decagon",
+    "sector": "Support AI",
+    "blurb": "AI agents that handle customer problems.",
+    "angle": "An automated answer only saves money if the customer doesn’t have to call back.",
+    "icon": "decagon",
+    "bg": "#412B80",
+    "fg": "#fff",
+    "marks": [
+      {
+        "date": "2025-06-22",
+        "value": 1500,
+        "kind": "Series C",
+        "source": "https://decagon.ai/blog/series-c-announcement"
+      },
+      {
+        "date": "2026-01-27",
+        "value": 4500,
+        "kind": "Series D",
+        "source": "https://decagon.ai/blog/series-d-announcement"
+      }
+    ]
+  },
+  {
+    "id": "MERI",
+    "name": "Meridian",
+    "sector": "Finance AI",
+    "blurb": "An AI analyst inside a spreadsheet.",
+    "angle": "Can a banker trace every formula back to the original filing?",
+    "icon": "meridian",
+    "bg": "#DBF3EE",
+    "fg": "#14362f",
+    "marks": [
+      {
+        "date": "2026-02-11",
+        "value": 100,
+        "kind": "Seed · reported",
+        "source": "https://techcrunch.com/2026/02/11/meridian-ai-raises-17-million-to-remake-the-agentic-spreadsheet/"
+      }
+    ]
+  },
+  {
+    "id": "EKA",
+    "name": "Eka Robotics",
+    "sector": "Robotics",
+    "blurb": "Robot hands that can sense how hard they grip.",
+    "angle": "Can the same robot pick up a glass and a steel part without retraining?",
+    "icon": "eka",
+    "bg": "#BBDEFC",
+    "fg": "#131821",
+    "marks": [
+      {
+        "date": "2026-10-20",
+        "value": 1450,
+        "kind": "Series A · reported",
+        "source": "https://techcrunch.com/2026/10/20/eka-is-worth-1-45-billion-thanks-to-a-physical-ai-model-that-has-experts-raving/"
+      }
+    ]
+  },
+  {
+    "id": "LMA",
+    "name": "LMArena",
+    "sector": "AI ranking",
+    "blurb": "People compare anonymous model outputs.",
+    "angle": "A ranking is useful until labs learn how to optimise for the test.",
+    "icon": "lmarena",
+    "bg": "#413E48",
+    "fg": "#FFF",
+    "marks": [
+      {
+        "date": "2026-01-06",
+        "value": 1700,
+        "kind": "Series A · reported",
+        "source": "https://techcrunch.com/2026/01/06/lmarena-lands-1.7b-valuation-four-months-after-launching-its-product/"
+      }
+    ]
+  },
+  {
+    "id": "TYME",
+    "name": "Tyme Group",
+    "sector": "Digital banking",
+    "blurb": "A digital bank with South African roots.",
+    "angle": "The useful number is how many customers use it as their main bank.",
+    "icon": "tyme",
+    "bg": "#FFD231",
+    "fg": "#16171A",
+    "marks": [
+      {
+        "date": "2024-12-16",
+        "value": 1500,
+        "kind": "Series D · reported",
+        "source": "https://techcrunch.com/2024/12/16/nubank-leads-250m-round-in-african-digital-bank-tyme-at-1-5b-valuation/"
+      }
+    ]
+  },
+  {
+    "id": "FLUT",
+    "name": "Flutterwave",
+    "sector": "Payments",
+    "blurb": "Cross-border payments for African businesses.",
+    "angle": "What does the business keep from each dollar that passes through it?",
+    "icon": "flutterwave",
+    "bg": "#FFB34C",
+    "fg": "#16171A",
+    "marks": [
+      {
+        "date": "2026-06-16",
+        "value": 3200,
+        "kind": "Series E · reported",
+        "source": "https://techcrunch.com/2026/06/16/payments-startup-flutterwave-hits-3-2b-valuation-backed-by-ripple/"
+      }
+    ]
+  },
+  {
+    "id": "RG",
+    "name": "Rogo",
+    "sector": "Finance AI",
+    "blurb": "AI research tools for investment bankers.",
+    "angle": "Can the system reliably explain why two balance sheets disagree?",
+    "icon": "rogo",
+    "bg": "#d0dae9",
+    "fg": "#121e32",
+    "marks": [
+      {
+        "date": "2026-12-10",
+        "value": 3750,
+        "kind": "Series E · reported",
+        "source": "https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/"
+      }
+    ]
+  },
+  {
+    "id": "DBRX",
+    "name": "Databricks",
+    "sector": "Data & AI",
+    "blurb": "A single place to work with data and train AI.",
+    "angle": "How much of a customer’s work stays once the data has moved in?",
+    "icon": "databricks",
+    "bg": "#FFEAE1",
+    "fg": "#EC4427",
+    "marks": [
+      {
+        "date": "2026-12-16",
+        "value": 236000,
+        "kind": "Strategic funding",
+        "source": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+      }
+    ]
+  },
+  {
+    "id": "VERC",
+    "name": "Vercel",
+    "sector": "Cloud",
+    "blurb": "Deploy websites and run AI apps.",
+    "angle": "If more people build software, who pays to host all those new apps?",
+    "icon": "vercel",
+    "bg": "#141414",
+    "fg": "#ffffff",
+    "marks": [
+      {
+        "date": "2025-09-30",
+        "value": 9300,
+        "kind": "Series F",
+        "source": "https://vercel.com/blog/series-f"
+      }
+    ]
+  }
+]

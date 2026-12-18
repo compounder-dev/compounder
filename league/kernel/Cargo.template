@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "league-coach"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+recursivedb-kernel = { path = "hotel/.product/packages/recursivedb/kernel" }
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "lib.rs"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"
+panic = "abort"
+overflow-checks = true

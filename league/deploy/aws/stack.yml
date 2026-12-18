@@ -1,0 +1,245 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Invite-only Compounder sandbox in Cape Town
+Parameters:
+  Bundle:
+    Type: String
+    Default: ''
+    AllowedPattern: '(|builds/[0-9a-f]{64}\.zip)'
+  Release:
+    Type: String
+    Default: bootstrap
+Conditions:
+  Ready: !Not [!Equals [!Ref Bundle, '']]
+Resources:
+  Artifacts:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+  Scores:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Ref AWS::StackName
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+  Accounts:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: !Ref AWS::StackName
+      UserPoolTier: LITE
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      UsernameConfiguration:
+        CaseSensitive: false
+      EmailConfiguration:
+        EmailSendingAccount: COGNITO_DEFAULT
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: Your Compounder league code
+        EmailMessage: 'Use {####} to verify your Compounder account. Never share this code.'
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      Schema:
+        - Name: access
+          AttributeDataType: String
+          Mutable: false
+          StringAttributeConstraints:
+            MinLength: '4'
+            MaxLength: '6'
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireUppercase: false
+          RequireLowercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+  Website:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Accounts
+      ClientName: Compounder
+      GenerateSecret: true
+      EnableTokenRevocation: true
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      RefreshTokenValidity: 1
+      AccessTokenValidity: 15
+      IdTokenValidity: 15
+      TokenValidityUnits:
+        RefreshToken: days
+        AccessToken: minutes
+        IdToken: minutes
+      ReadAttributes: [email, email_verified, nickname, 'custom:access']
+      WriteAttributes: [email, nickname, 'custom:access']
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}'
+      RetentionInDays: 3
+  Runtime:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: OnlyLeagueData
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Resource: !GetAtt Scores.Arn
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+              - Effect: Allow
+                Resource: !GetAtt Logs.Arn
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+  App:
+    Type: AWS::Lambda::Function
+    Condition: Ready
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Description: !Sub 'Compounder private fantasy league ${Release}'
+      Role: !GetAtt Runtime.Arn
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 25
+      Environment:
+        Variables:
+          LEAGUE_TABLE: !Ref Scores
+          BUILD: !Ref Release
+          AUTH_CLIENT: !Ref Website
+          AUTH_SECRET: !GetAtt Website.ClientSecret
+          TRADE_ORIGIN: !GetAtt Wallet.ApiEndpoint
+          MAIN_ORIGIN: !GetAtt Gateway.ApiEndpoint
+      Code:
+        S3Bucket: !Ref Artifacts
+        S3Key: !Ref Bundle
+  Gateway:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Ref AWS::StackName
+      ProtocolType: HTTP
+  Wallet:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-wallet'
+      ProtocolType: HTTP
+  WalletHttp:
+    Type: AWS::ApiGatewayV2::Integration
+    Condition: Ready
+    Properties:
+      ApiId: !Ref Wallet
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt App.Arn
+      IntegrationMethod: POST
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 27000
+  WalletFallback:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: Ready
+    Properties:
+      ApiId: !Ref Wallet
+      RouteKey: '$default'
+      Target: !Sub 'integrations/${WalletHttp}'
+  WalletWeb:
+    Type: AWS::ApiGatewayV2::Stage
+    Condition: Ready
+    DependsOn: WalletFallback
+    Properties:
+      StageName: '$default'
+      ApiId: !Ref Wallet
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 65
+        ThrottlingRateLimit: 8
+  WalletInvoke:
+    Type: AWS::Lambda::Permission
+    Condition: Ready
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref App
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Wallet}/*'
+  Http:
+    Type: AWS::ApiGatewayV2::Integration
+    Condition: Ready
+    Properties:
+      ApiId: !Ref Gateway
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt App.Arn
+      IntegrationMethod: POST
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 27000
+  Fallback:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: Ready
+    Properties:
+      ApiId: !Ref Gateway
+      RouteKey: '$default'
+      Target: !Sub 'integrations/${Http}'
+  Web:
+    Type: AWS::ApiGatewayV2::Stage
+    Condition: Ready
+    DependsOn: Fallback
+    Properties:
+      StageName: '$default'
+      ApiId: !Ref Gateway
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 160
+        ThrottlingRateLimit: 18
+  Invoke:
+    Type: AWS::Lambda::Permission
+    Condition: Ready
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref App
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/*'
+Outputs:
+  Url:
+    Value: !GetAtt Gateway.ApiEndpoint
+  Pool:
+    Value: !Ref Accounts
+  Trading:
+    Value: !GetAtt Wallet.ApiEndpoint
+  Bucket:
+    Value: !Ref Artifacts
+  Table:
+    Value: !Ref Scores

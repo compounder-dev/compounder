@@ -1,0 +1,1111 @@
+#league .boot {
+  min-height: 600px;
+  background: var(--note);
+  padding: 40px var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--print);
+}
+#league .playfriends > span {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 112px;
+}
+#league .rivals {
+  margin-top: 14px;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#league .rivals button {
+  padding: 9px 14px;
+  min-height: 41px;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 14px;
+}
+#league .rivals button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#league .morning {
+  padding-bottom: 17px;
+}
+#league .todayTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  border: 1px solid #2d1c1150;
+  padding: 3px;
+  border-radius: 30px;
+  background: #ffdcba38;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+#league .todayTabs button {
+  border-radius: 30px;
+  min-height: 35px;
+  font-size: 14px;
+  font-weight: 610;
+}
+#league .todayTabs button[aria-pressed='true'] {
+  background: var(--print);
+  color: #fff8eb;
+}
+#league .dealView {
+  padding-top: 20px;
+}
+#league .dealKicker {
+  margin-bottom: 13px;
+}
+#league .dealKicker .eyebrow {
+  color: var(--accent);
+}
+#league .pitcher {
+  gap: 12px;
+  margin: 8px 0 17px;
+}
+#league .pitcher h1 {
+  font-size: 32px;
+  letter-spacing: -1.3px;
+  margin-bottom: 3px;
+}
+#league .pitcher .circle {
+  background: transparent;
+}
+#league .dealView h2 {
+  font-size: clamp(24px, 6.6vw, 30px);
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+}
+#league .aboutDeal {
+  font-size: 15.25px;
+  margin: 9px 0 15px;
+  line-height: 1.38;
+}
+#league .pairMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 12px 0 13px;
+  margin: 5px 0 17px;
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+#league .pairMetrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+#league .pairMetrics > div:first-child {
+  padding-right: 10px;
+}
+#league .pairMetrics > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+#league .pairMetrics b {
+  font-family: Archivo;
+  font-size: 27px;
+  letter-spacing: -0.05em;
+  line-height: 1.14;
+  font-weight: 640;
+}
+#league .pairMetrics small {
+  margin-top: 2px;
+}
+#league .termSheet {
+  isolation: isolate;
+  background: var(--print);
+  color: #fffaf0;
+  padding: 18px 18px 13px;
+  border-radius: 21px;
+  position: relative;
+  overflow: hidden;
+}
+#league .termSheet .spread h3 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+#league .termSheet .spread > button {
+  position: relative;
+  height: 25px;
+  width: 25px;
+  color: #ffeddbad;
+}
+#league .termSheet .spread > button:after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+#league .termSheet small {
+  color: #ddd5ca;
+  font-size: 13px;
+}
+#league .bidNum {
+  font-size: clamp(37px, 10.5vw, 50px);
+  font-weight: 640;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  color: var(--note);
+  margin: 7px 0 3px;
+  font-variant-numeric: tabular-nums;
+}
+#league .priceDial {
+  position: relative;
+  height: 42px;
+  margin: 3px 0 -3px;
+  --slot: #ffffff38;
+  --track: var(--note);
+  --handle: #fff5e3;
+}
+#league .priceDial:before {
+  content: '';
+  display: block;
+  left: 13px;
+  right: 13px;
+  top: calc(50% - 3px);
+  height: 6px;
+  position: absolute;
+  background: linear-gradient(to right, var(--track) 0 var(--stop), var(--slot) var(--stop) 100%);
+  border-radius: 12px;
+}
+#league .priceDial:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: calc(50% + 6px);
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--slot) 0 1px, transparent 1px 5%);
+}
+#league .priceDial input {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  z-index: 1;
+  cursor: grab;
+  padding: 0;
+  touch-action: pan-y;
+}
+#league .priceDial input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--handle);
+  width: 28px;
+  height: 28px;
+  border: 5px solid var(--track);
+  border-radius: 100%;
+  box-shadow: 0 1px 4px #120b0750;
+}
+#league .priceDial input::-moz-range-thumb {
+  background: var(--handle);
+  width: 18px;
+  height: 18px;
+  border: 5px solid var(--track);
+  border-radius: 100%;
+}
+#league .priceDial input:focus-visible {
+  outline: 2px solid var(--track);
+  outline-offset: 2px;
+}
+#league .endpoints small {
+  font-family: Mono;
+  font-size: 11px;
+}
+#league .termSheet .primary {
+  background: var(--note);
+  color: var(--print);
+  margin: 13px 0 3px;
+  min-height: 47px;
+  justify-content: space-between;
+}
+#league .revealed {
+  animation: up 0.3s;
+}
+#league .revealedPrice {
+  margin: 14px 0 12px;
+  padding: 16px;
+}
+#league .revealedPrice .spread b {
+  font-size: clamp(24px, 7vw, 34px);
+  letter-spacing: -0.05em;
+  font-weight: 620;
+}
+#league .revealedPrice .spread > span + span {
+  text-align: right;
+  color: var(--note);
+}
+#league .revealedPrice > strong {
+  font-size: 14px;
+}
+#league .revealedPrice > small {
+  margin-top: 4px;
+}
+#league .offerGap {
+  height: 7px;
+  border-radius: 4px;
+  background: #ffffff2a;
+  margin: 13px 0;
+  position: relative;
+}
+#league .offerGap i {
+  display: block;
+  height: 100%;
+  background: var(--note);
+  border-radius: 6px;
+}
+#league .offerGap span {
+  position: absolute;
+  width: 3px;
+  height: 17px;
+  background: #fff;
+  top: -5px;
+  border-radius: 4px;
+}
+#league .growth {
+  background: var(--chip);
+  padding: 16px;
+  border-radius: 17px;
+}
+#league .growth .priceDial {
+  --slot: #81706360;
+}
+#league .growth p {
+  margin-bottom: 8px;
+}
+#league .growth .spread > b {
+  white-space: nowrap;
+}
+#league .dealSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  font-size: 13px;
+  margin-right: 19px;
+}
+#league .runBill {
+  padding-bottom: 16px;
+}
+#league .runBill .labels {
+  margin: 10px 0 3px;
+}
+#league .runScores {
+  gap: 7px;
+  margin: 2px 0 12px;
+}
+#league .runScores small {
+  color: var(--print);
+  font-weight: 520;
+  line-height: 1.22;
+  font-size: 13px;
+}
+#league .runScores b {
+  font-size: clamp(24px, 7.8vw, 36px);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#league .runScores div + span + div {
+  text-align: right;
+}
+#league .duelSlash {
+  font: 400 25px/1 Mono;
+  opacity: 0.48;
+  align-self: flex-end;
+}
+#league .runSteps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+#league .runSteps > span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  background: #fff1d52e;
+  border: 1px dashed #25180775;
+  border-radius: 10px;
+  font: 400 13px/1 Mono;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#league .runSteps > span.nextUp {
+  background: var(--print);
+  color: #fffaee;
+}
+#league .runSteps > span.won {
+  background: #dbf585;
+  border: 0;
+}
+#league .runSteps > span.lost {
+  background: #ffd2cc;
+  border: 0;
+}
+#league .runSteps > span svg {
+  stroke-width: 2.5;
+}
+#league .five {
+  padding-top: 13px;
+  --graphMe: #c94818;
+  --graphThem: #07745b;
+}
+#league .five .stealToken {
+  font-size: 12px;
+  min-height: 30px;
+  padding: 4px 10px;
+  gap: 5px;
+  border-radius: 24px;
+  background: #d6ec76;
+  font-weight: 620;
+  position: relative;
+  color: var(--print);
+}
+#league .stealToken.used {
+  background: var(--chip);
+  color: var(--muted);
+}
+#league .stealToken:after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+#league .fiveSub {
+  margin-bottom: 6px;
+}
+#league .five h1 {
+  line-height: 1.04;
+  font-size: clamp(25px, 7.15vw, 33px);
+}
+#league .dealDate {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+#league .dealt {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin-top: 17px;
+  isolation: isolate;
+}
+#league .playCard {
+  --wash: #f7bcd4;
+  --tracer: #712745;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  border: 1px solid #2a1c1630;
+  border-radius: 19px;
+  background: var(--sheet);
+  box-shadow:
+    0 3px 0 #35241122,
+    0 4px 18px #44241007;
+  text-align: left;
+  transition: transform 0.18s ease;
+}
+#league .playCard.card1 {
+  --wash: #d3e990;
+  --tracer: #374d0f;
+}
+#league .cardArt {
+  height: 108px;
+  background: var(--wash);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+#league .traces {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  transform: rotate(-18deg);
+}
+#league .traces i {
+  position: absolute;
+  width: 112%;
+  aspect-ratio: 2.1;
+  border: 1px solid var(--tracer);
+  opacity: 0.19;
+  border-radius: 50%;
+}
+#league .cardArt .assetLogo {
+  box-shadow:
+    0 6px 13px #1b0c0a22,
+    0 0 0 3px #fffbf458;
+}
+#league .cardArt .suit {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font: 400 10px/1 Mono;
+  letter-spacing: 0.5px;
+  color: var(--print);
+}
+#league .cardCopy {
+  padding: 13px 12px 9px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+#league .cardCopy strong {
+  font: 730 clamp(18px, 5.2vw, 25px)/1.06 Bricolage;
+  letter-spacing: -0.045em;
+}
+#league .cardIdea {
+  display: block;
+  flex: 1;
+  font-size: 13.5px;
+  line-height: 1.32;
+  letter-spacing: -0.05px;
+}
+#league .cardStat {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  padding-top: 4px;
+}
+#league .cardStat b {
+  color: var(--ink);
+}
+#league .backPick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 11px;
+  background: var(--print);
+  color: #fff7e6;
+  padding: 10px 11px;
+  min-height: 43px;
+  font-weight: 630;
+  font-size: 14px;
+  margin: 0 8px 9px;
+  gap: 3px;
+}
+#league .versus {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: 50%;
+  top: 54px;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  z-index: 2;
+  background: var(--pop);
+  border: 3px solid var(--paper);
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  font: 800 15px/1 Bricolage;
+  color: var(--print);
+  letter-spacing: -1px;
+  pointer-events: none;
+}
+#league .direction {
+  margin: 17px 0 1px;
+  font-size: 14px;
+  font-weight: 545;
+  text-align: center;
+}
+#league .preLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+#league .preLinks button,
+#league .preLinks a {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  min-height: 39px;
+  font-size: 12px;
+  font-weight: 540;
+}
+#league .playCard {
+  animation: deal 0.32s cubic-bezier(0.1, 0.9, 0.3, 1);
+}
+#league .playCard + .playCard {
+  animation-delay: 0.055s;
+  animation-fill-mode: backwards;
+}
+@keyframes deal {
+  from {
+    opacity: 0.6;
+    transform: translateY(14px) rotate(3deg);
+  }
+}
+#league .fastForward h1 {
+  margin-top: 4px;
+}
+#league .quickGraph {
+  min-height: 88px;
+}
+#league .raceDates {
+  font-size: 12px;
+  margin-top: 11px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+#league .raceDates .eyebrow {
+  font-size: 10px;
+  color: var(--muted);
+}
+#league .raceItem {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+#league .raceItem b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+#league .raceItem small i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--graphMe);
+  margin-right: 4px;
+}
+#league .line1 small i {
+  background: var(--graphThem);
+}
+#league .runAction {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+#league .runAction button {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 9px;
+  font-size: 15px;
+  margin-top: 12px;
+}
+#league .runAction .limeBtn {
+  flex: 1.25;
+}
+#league .runNote {
+  text-align: center;
+  margin: 6px 0;
+}
+#league .runStory {
+  border-left: 3px solid var(--pop);
+  margin: 13px 0;
+  padding-left: 12px;
+}
+#league .runStory a {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+#league .runStory p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#league .runFinished {
+  padding: 13px 0;
+  animation: up 0.3s;
+}
+#league .runFinished h1 {
+  margin-top: 7px;
+}
+#league .runMini {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 17px 0;
+}
+#league .runMini button {
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  border-radius: 13px;
+  padding: 10px 3px;
+  font-size: 12px;
+}
+#league .liveMove h2 {
+  margin: 17px 0 7px;
+}
+#league .liveMove .fundSlots {
+  margin: 13px 0 20px;
+}
+#league .compareChoice {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 138px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+#league .newsBit {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  margin-top: 9px;
+}
+#league .companyPulse {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 11px;
+  text-align: left;
+}
+#league .newsBit h3 {
+  margin-top: 10px;
+}
+#league .newsBit p {
+  margin: 6px 0;
+}
+#league .newsBit a {
+  font-size: 13px;
+}
+@media (max-width: 365px) {
+  #league .playfriends > span {
+    max-width: 88px;
+  }
+  #league .todayTabs button {
+    font-size: 13px;
+    min-height: 33px;
+  }
+  #league .runBill .labels {
+    margin-top: 5px;
+  }
+  #league .runScores b {
+    font-size: 7.45vw;
+  }
+  #league .dealt {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #league .cardArt {
+    height: 87px;
+  }
+  #league .versus {
+    top: 44px;
+    font-size: 13px;
+    width: 33px;
+    height: 33px;
+  }
+  #league .cardCopy {
+    padding: 11px 9px 8px;
+  }
+  #league .cardIdea {
+    font-size: 12.5px;
+  }
+  #league .cardCopy strong {
+    font-size: 18px;
+  }
+  #league .backPick {
+    font-size: 12.5px;
+    padding: 8px;
+    min-height: 41px;
+  }
+  #league .direction {
+    font-size: 13px;
+  }
+  #league .termSheet {
+    padding: 14px;
+  }
+  #league .pitcher h1 {
+    font-size: 26px;
+  }
+  #league .dealView h2 {
+    font-size: 23px;
+  }
+  #league .pairMetrics b {
+    font-size: 24px;
+  }
+  #league .dealView .aboutDeal {
+    font-size: 14px;
+  }
+  #league .raceDates .eyebrow {
+    font-size: 9px;
+  }
+}
+@media (hover: hover) {
+  #league .playCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+  }
+}
+
+#league .walletRow {
+  min-height: 80px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sheet);
+  text-align: left;
+  display: flex;
+  padding: 14px;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+#league .walletRow strong {
+  font-size: 17px;
+}
+#league .walletRow small {
+  margin-top: 2px;
+}
+#league .walletCircle {
+  background: var(--print);
+  color: var(--note);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  flex: none;
+}
+#league .walletWarning {
+  margin: 14px 0;
+  padding: 15px;
+  background: #ffe4d0;
+  color: var(--print);
+  border-radius: 16px;
+  line-height: 1.4;
+}
+#league .walletWarning p {
+  font-size: 14px;
+  margin: 5px 0 0;
+}
+#league .walletWarning a {
+  color: #853311;
+}
+#league .walletWarning small {
+  color: #664332;
+}
+#league .walletWarning details,
+#league .tradeQuote details {
+  margin: 11px 0 0;
+  font-size: 13px;
+}
+#league .walletWarning code {
+  font:
+    400 12px/1.3 Mono,
+    monospace;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+#league .sizeChips {
+  display: flex;
+  gap: 5px;
+}
+#league .sizeChips button {
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  font-size: 13px;
+  font-weight: 625;
+  white-space: nowrap;
+  flex: 1;
+  min-height: 40px;
+  border-radius: 13px;
+}
+#league .sizeChips button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--sheet);
+}
+#league .tradeQuote {
+  background: var(--chip);
+  border-radius: 20px;
+  padding: 17px;
+  animation: up 0.23s;
+}
+#league .tradeQuote h2 {
+  margin: 5px 0 10px;
+  font-size: 24px;
+}
+#league .tradeQuote p {
+  margin: 7px 0;
+}
+#league .tradeQuote .agree {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  font-weight: 500;
+}
+#league .tradeQuote .agree input[type='checkbox'] {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  padding: 0;
+  display: block;
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  margin: 0;
+  accent-color: var(--print);
+}
+#league .tradeQuote .footlink {
+  margin: 5px 0 0;
+  min-height: 34px;
+}
+
+#league .todayTabs {
+  grid-template-columns: 0.88fr 0.82fr 1.14fr 1.16fr;
+  gap: 1px;
+}
+#league .todayTabs button {
+  font-size: clamp(11.6px, 3.35vw, 14px);
+  letter-spacing: -0.2px;
+}
+#league .operator .dealKicker {
+  margin-bottom: 6px;
+}
+#league .operator .pitcher {
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+#league .operator .pitcher h1 {
+  font-size: clamp(23px, 7vw, 30px);
+}
+#league .operator .requestLine {
+  font-size: 16px;
+  line-height: 1.35;
+  margin-top: 7px;
+}
+#league .economics {
+  border-top: 1px solid var(--line);
+  margin: 15px 0 18px;
+  padding-top: 15px;
+}
+#league .economics > .spread {
+  font-size: 14px;
+  gap: 4px;
+}
+#league .economics a {
+  font-size: 12px;
+  white-space: nowrap;
+}
+#league .marginBar,
+.marginParts {
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+}
+#league .marginBar {
+  height: 20px;
+  overflow: hidden;
+  border-radius: 7px;
+  margin: 12px 0 10px;
+  gap: 2px;
+}
+#league .marginBar i:first-child,
+#league .marginParts div:first-child i {
+  background: #f37a40;
+}
+#league .marginBar i:nth-child(2),
+#league .marginParts div:nth-child(2) i {
+  background: #c681aa;
+}
+#league .marginBar i:nth-child(3),
+#league .marginParts div:nth-child(3) i {
+  background: #469178;
+}
+#league .marginParts {
+  justify-content: space-between;
+}
+#league .marginParts small {
+  font-size: 11.5px;
+  margin-bottom: 3px;
+}
+#league .marginParts i {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  margin-right: 4px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+#league .marginParts strong {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+#league .bidSlip {
+  background: #d9eb88;
+  color: #211a14;
+  padding: 17px;
+  border-radius: 21px;
+  position: relative;
+  animation: deal 0.24s ease;
+}
+#league .bidSlip .softBtn {
+  border: 1px solid #211a1460;
+  color: #211a14;
+  background: transparent;
+}
+#league .bidSlip .primary {
+  flex: 1.45;
+  color: #fff9ec;
+  background: #211a14;
+}
+#league .offerDots {
+  display: flex;
+  gap: 4px;
+}
+#league .offerDots i {
+  width: 18px;
+  height: 6px;
+  background: #211a1426;
+  border-radius: 4px;
+}
+#league .offerDots .filled {
+  background: #211a14;
+}
+#league .dealTerms {
+  padding: 15px 0 11px;
+  gap: 3px;
+  text-align: left;
+  border-bottom: 1px dashed #211a1455;
+}
+#league .dealTerms > div {
+  flex: 1;
+}
+#league .dealTerms > div:last-child {
+  text-align: right;
+}
+#league .dealTerms b {
+  font:
+    720 clamp(28px, 8.8vw, 41px)/1.15 Bricolage,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+#league .dealTerms small {
+  font-size: 13px;
+  color: #31261b;
+}
+#league .operator .runNote {
+  padding: 3px 8px;
+  line-height: 1.4;
+}
+#league .operator .receipt {
+  background: var(--chip);
+  border-radius: 18px;
+  margin: 17px 0;
+  padding: 16px 16px 12px;
+}
+#league .receipt h2 {
+  margin: 7px 0 12px;
+}
+#league .receipt .spread,
+#league .offerCompare .spread {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  gap: 6px;
+}
+#league .offerCompare .spread {
+  font-size: 13px;
+  min-height: 36px;
+}
+#league .offerCompare small {
+  text-align: center;
+  font-size: 11.5px;
+}
+#league .offerCompare {
+  margin-bottom: 15px;
+}
+#league .pnl {
+  margin-top: 12px;
+}
+#league .pnl .pairMetrics {
+  border: 0;
+  padding: 0;
+  margin: 4px 0 13px;
+}
+#league .pnl .pairMetrics small {
+  margin-bottom: 5px;
+}
+#league .pnl .pairMetrics b {
+  font-size: 23px;
+}
+#league .pnl p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+#league .pnl .knob {
+  margin: 9px 0;
+}
+#league .pnl .knob span {
+  font-size: 14px;
+}
+#league .accounting {
+  font-size: 14px;
+}
+#league .accounting a {
+  font-size: 13px;
+}
+@media (max-width: 360px) {
+  #league .marginParts small {
+    font-size: 10.5px;
+  }
+  #league .economics > .spread > b {
+    font-size: 12.5px;
+  }
+  #league .operator .receipt {
+    padding: 13px;
+  }
+  #league .offerCompare .spread {
+    font-size: 12px;
+  }
+}
+
+#league .coach {
+  padding: 16px 16px 12px;
+  background: var(--chip);
+  border-radius: 18px;
+  margin: 15px 0;
+}
+#league .coach h3 {
+  margin-top: 6px;
+}
+#league .coach p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+#league .coach details {
+  margin: 11px 0 5px;
+  font-size: 13px;
+}
+#league .coach button {
+  background: var(--sheet);
+  font-size: 14px;
+  min-height: 42px;
+  padding: 10px;
+  margin: 11px 0 5px;
+}
+#league .coach .eyebrow {
+  font-size: 10.5px;
+}

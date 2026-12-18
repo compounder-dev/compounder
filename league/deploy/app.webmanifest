@@ -1,0 +1,20 @@
+{
+  "name": "Compounder League",
+  "short_name": "Compounder",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#f4f3ef",
+  "background_color": "#faf9f6",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

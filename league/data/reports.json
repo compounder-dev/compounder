@@ -1,0 +1,649 @@
+{
+  "NVDA": {
+    "id": "NVDA",
+    "rows": [
+      {
+        "date": "2026-10-25",
+        "sales": 115844,
+        "gross": 86676,
+        "cost": 29168,
+        "profit": 77520,
+        "expenses": 9156,
+        "research": 7454
+      },
+      {
+        "date": "2026-07-31",
+        "sales": 96221,
+        "gross": 72142,
+        "profit": 63734,
+        "cost": 24079,
+        "expenses": 8408,
+        "research": 7054
+      },
+      {
+        "date": "2026-04-30",
+        "sales": 81615,
+        "gross": 61157,
+        "profit": 53536,
+        "cost": 20458,
+        "expenses": 7621,
+        "research": 6321
+      },
+      {
+        "date": "2026-01-31",
+        "sales": 68127,
+        "gross": 51093,
+        "profit": 44299,
+        "cost": 17034,
+        "expenses": 6794,
+        "research": 5512
+      },
+      {
+        "date": "2025-10-31",
+        "sales": 57006,
+        "gross": 41849,
+        "profit": 36010,
+        "cost": 15157,
+        "expenses": 5839,
+        "research": 4705
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
+  },
+  "TSLA": {
+    "id": "TSLA",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 28046,
+        "gross": 5494,
+        "profit": 718,
+        "cost": 22552,
+        "expenses": 4776,
+        "research": 2761
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 28236,
+        "gross": 4751,
+        "profit": 398,
+        "cost": 23485,
+        "expenses": 4353,
+        "research": 2371
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 22387,
+        "gross": 4720,
+        "profit": 941,
+        "cost": 17667,
+        "expenses": 3779,
+        "research": 1946
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 24901,
+        "gross": 5009,
+        "profit": 1571,
+        "cost": 19892,
+        "expenses": 3438,
+        "research": 1783
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 28095,
+        "gross": 5054,
+        "profit": 1862,
+        "cost": 23041,
+        "expenses": 3192,
+        "research": 1630
+      }
+    ],
+    "source": "https://ir.tesla.com/_flysystem/s3/sec/000162828026066738/tsla-20261021-gen.pdf#page=7"
+  },
+  "AMD": {
+    "id": "AMD",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 13377,
+        "gross": 7210,
+        "profit": 2832,
+        "cost": 6167,
+        "expenses": 4378,
+        "research": 2803
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 11536,
+        "gross": 6203,
+        "profit": 1990,
+        "cost": 5333,
+        "expenses": 4213,
+        "research": 2528
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 10253,
+        "gross": 5416,
+        "profit": 1476,
+        "cost": 4837,
+        "expenses": 3940,
+        "research": 2397
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 10270,
+        "gross": 5577,
+        "profit": 1752,
+        "cost": 4693,
+        "expenses": 3825,
+        "research": 2330
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 9246,
+        "gross": 4780,
+        "profit": 1270,
+        "cost": 4466,
+        "expenses": 3510,
+        "research": 2139
+      }
+    ],
+    "source": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
+  },
+  "PLTR": {
+    "id": "PLTR",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 2313.411,
+        "gross": 1930.125,
+        "profit": 1084.845,
+        "cost": 383.286,
+        "expenses": 845.28,
+        "research": 219.72
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 1935.464,
+        "gross": 1638.594,
+        "profit": 912.004,
+        "cost": 296.87,
+        "expenses": 726.59,
+        "research": 192.513
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 1632.583,
+        "gross": 1416.785,
+        "profit": 753.998,
+        "cost": 215.798,
+        "expenses": 662.787,
+        "research": 160.981
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 1406.802,
+        "gross": 1190.836,
+        "profit": 575.394,
+        "cost": 215.966,
+        "expenses": 615.442
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 1181.092,
+        "gross": 973.785,
+        "profit": 393.256,
+        "cost": 207.307,
+        "expenses": 580.529,
+        "research": 144.191
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm"
+  },
+  "RKLB": {
+    "id": "RKLB",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 267.834,
+        "gross": 90.071,
+        "profit": -79.189,
+        "cost": 177.763,
+        "expenses": 169.26,
+        "research": 98.388
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 234.066,
+        "gross": 84.576,
+        "profit": -57.514,
+        "cost": 149.49,
+        "expenses": 142.09,
+        "research": 82.429
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 200.348,
+        "gross": 76.493,
+        "profit": -55.969,
+        "cost": 123.855,
+        "expenses": 132.462,
+        "research": 80.513
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 179.652,
+        "gross": 68.232,
+        "profit": -51.042,
+        "cost": 111.42,
+        "expenses": 119.274,
+        "research": 78.779
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 155.08,
+        "gross": 57.314,
+        "profit": -58.969,
+        "cost": 97.766,
+        "expenses": 116.283,
+        "research": 70.694
+      }
+    ],
+    "source": "https://investors.rocketlabcorp.com/static-files/e7184018-2d30-4ec7-afed-7ed8659bd281#page=42"
+  },
+  "MU": {
+    "id": "MU",
+    "rows": [
+      {
+        "date": "2026-08-31",
+        "sales": 54229,
+        "gross": 47047,
+        "profit": 43751,
+        "cost": 7182,
+        "expenses": 3296,
+        "research": 1913
+      },
+      {
+        "date": "2026-05-31",
+        "sales": 41456,
+        "gross": 35056,
+        "profit": 33318,
+        "cost": 6400,
+        "expenses": 1738,
+        "research": 1316
+      },
+      {
+        "date": "2026-02-28",
+        "sales": 23860,
+        "gross": 17755,
+        "profit": 16135,
+        "cost": 6105,
+        "expenses": 1620,
+        "research": 1250
+      },
+      {
+        "date": "2025-11-30",
+        "sales": 13643,
+        "gross": 7646,
+        "profit": 6136,
+        "cost": 5997,
+        "expenses": 1510,
+        "research": 1171
+      },
+      {
+        "date": "2025-08-31",
+        "sales": 11315,
+        "gross": 5054,
+        "profit": 3693,
+        "cost": 6261,
+        "expenses": 1361,
+        "research": 1047
+      }
+    ],
+    "source": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/default.aspx"
+  },
+  "AVGO": {
+    "id": "AVGO",
+    "rows": [
+      {
+        "date": "2026-07-31",
+        "sales": 29591,
+        "gross": 20456,
+        "profit": 16058,
+        "cost": 9135,
+        "expenses": 4398,
+        "research": 2895
+      },
+      {
+        "date": "2026-04-30",
+        "sales": 22187,
+        "gross": 15415,
+        "profit": 10859,
+        "cost": 6772,
+        "expenses": 4556,
+        "research": 2995
+      },
+      {
+        "date": "2026-01-31",
+        "sales": 19311,
+        "gross": 13157,
+        "profit": 8666,
+        "cost": 6154,
+        "expenses": 4491,
+        "research": 2965
+      },
+      {
+        "date": "2025-10-31",
+        "sales": 18015,
+        "gross": 12249,
+        "profit": 7654,
+        "cost": 5766,
+        "expenses": 4595,
+        "research": 2981
+      },
+      {
+        "date": "2025-07-31",
+        "sales": 15952,
+        "gross": 10703,
+        "profit": 6074,
+        "cost": 5249,
+        "expenses": 4629,
+        "research": 3050
+      }
+    ],
+    "source": "https://finance.yahoo.com/quote/AVGO/financials/"
+  },
+  "GOOGL": {
+    "id": "GOOGL",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 127577,
+        "gross": 76158,
+        "profit": 40576,
+        "cost": 51419,
+        "expenses": 35582,
+        "research": 20640
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 119796,
+        "gross": 73853,
+        "profit": 40770,
+        "cost": 45943,
+        "expenses": 33083,
+        "research": 18219
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 109896,
+        "gross": 68625,
+        "profit": 39696,
+        "cost": 41271,
+        "expenses": 28929,
+        "research": 17032
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 113829,
+        "gross": 68062,
+        "profit": 35934,
+        "cost": 45767,
+        "expenses": 32128,
+        "research": 18572
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 102346,
+        "gross": 60977,
+        "profit": 31228,
+        "cost": 41369,
+        "expenses": 29749,
+        "research": 15151
+      }
+    ],
+    "source": "https://finance.yahoo.com/quote/GOOGL/financials/"
+  },
+  "MSFT": {
+    "id": "MSFT",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 92279,
+        "gross": 62559,
+        "profit": 45915,
+        "cost": 29720,
+        "expenses": 16644,
+        "research": 9047
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 90007,
+        "gross": 60482,
+        "profit": 40603,
+        "cost": 29525,
+        "expenses": 19879,
+        "research": 9997
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 82886,
+        "gross": 56058,
+        "profit": 38398,
+        "cost": 26828,
+        "expenses": 17660,
+        "research": 8915
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 81273,
+        "gross": 55295,
+        "profit": 38275,
+        "cost": 25978,
+        "expenses": 17020,
+        "research": 8504
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 77673,
+        "gross": 53630,
+        "profit": 37961,
+        "cost": 24043,
+        "expenses": 15669,
+        "research": 8146
+      }
+    ],
+    "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+  },
+  "AMZN": {
+    "id": "AMZN",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 201944,
+        "gross": 107371,
+        "profit": 28076,
+        "cost": 94573,
+        "expenses": 79295
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 181519,
+        "gross": 94056,
+        "profit": 23852,
+        "cost": 87463,
+        "expenses": 70204
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 213386,
+        "gross": 103427,
+        "profit": 24977,
+        "cost": 109959,
+        "expenses": 78450
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 180169,
+        "gross": 91499,
+        "profit": 17422,
+        "cost": 88670,
+        "expenses": 74077
+      },
+      {
+        "date": "2025-06-30",
+        "sales": 167702,
+        "gross": 86893,
+        "profit": 19171,
+        "cost": 80809,
+        "expenses": 67722
+      }
+    ],
+    "source": "https://finance.yahoo.com/quote/AMZN/financials/"
+  },
+  "CEG": {
+    "id": "CEG",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 9550,
+        "gross": 3159,
+        "profit": 2464,
+        "cost": 6391,
+        "expenses": 695
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 7504,
+        "gross": 1228,
+        "profit": -47,
+        "cost": 6276,
+        "expenses": 1275
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 11122,
+        "gross": 2990,
+        "profit": 2266,
+        "cost": 8132,
+        "expenses": 724
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 6074,
+        "gross": 990,
+        "profit": 806,
+        "cost": 5084,
+        "expenses": 184
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 6570,
+        "gross": 1492,
+        "profit": 1459,
+        "cost": 5078,
+        "expenses": 33
+      }
+    ],
+    "source": "https://finance.yahoo.com/quote/CEG/financials/"
+  },
+  "COST": {
+    "id": "COST",
+    "rows": [
+      {
+        "date": "2026-08-31",
+        "sales": 95723,
+        "gross": 12192,
+        "profit": 3801,
+        "cost": 83531,
+        "expenses": 8391
+      },
+      {
+        "date": "2026-05-31",
+        "sales": 70527,
+        "gross": 9008,
+        "profit": 2815,
+        "cost": 61519,
+        "expenses": 6193
+      },
+      {
+        "date": "2026-02-28",
+        "sales": 69597,
+        "gross": 8878,
+        "profit": 2606,
+        "cost": 60719,
+        "expenses": 6272
+      },
+      {
+        "date": "2025-11-30",
+        "sales": 67307,
+        "gross": 8797,
+        "profit": 2463,
+        "cost": 58510,
+        "expenses": 6334
+      },
+      {
+        "date": "2025-08-31",
+        "sales": 86156,
+        "gross": 11119,
+        "profit": 3341,
+        "cost": 75037,
+        "expenses": 7778
+      }
+    ],
+    "source": "https://finance.yahoo.com/quote/COST/financials/"
+  },
+  "NFLX": {
+    "id": "NFLX",
+    "rows": [
+      {
+        "date": "2026-09-30",
+        "sales": 12874.176,
+        "gross": 6795.16,
+        "profit": 4458.6,
+        "cost": 6079.016,
+        "expenses": 2336.56,
+        "research": 1033.142
+      },
+      {
+        "date": "2026-06-30",
+        "sales": 12559.938,
+        "gross": 6522.973,
+        "profit": 4192.61,
+        "cost": 6036.965,
+        "expenses": 2330.363,
+        "research": 1007.675
+      },
+      {
+        "date": "2026-03-31",
+        "sales": 12249.757,
+        "gross": 6361.519,
+        "profit": 3956.997,
+        "cost": 5888.238,
+        "expenses": 2404.522,
+        "research": 959.696
+      },
+      {
+        "date": "2025-12-31",
+        "sales": 12050.762,
+        "gross": 5528.141,
+        "profit": 2956.663,
+        "cost": 6522.621,
+        "expenses": 2571.478,
+        "research": 890.3
+      },
+      {
+        "date": "2025-09-30",
+        "sales": 11510.307,
+        "gross": 5346.057,
+        "profit": 3248.247,
+        "cost": 6164.25,
+        "expenses": 2097.81,
+        "research": 853.584
+      }
+    ],
+    "source": "https://finance.yahoo.com/quote/NFLX/financials/"
+  }
+}

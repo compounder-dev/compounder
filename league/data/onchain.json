@@ -1,0 +1,163 @@
+{
+  "NVDA": {
+    "source": "https://assets.backed.fi/products/nvidia-xstock",
+    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+    "name": "NVIDIA xStock",
+    "isin": "CH1436219195",
+    "decimals": 8
+  },
+  "AMD": {
+    "source": "https://assets.backed.fi/products/amd-xstock",
+    "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+    "name": "AMD xStock",
+    "isin": "CH1473121254",
+    "decimals": 8
+  },
+  "TSLA": {
+    "source": "https://assets.backed.fi/products/tesla-xstock",
+    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+    "name": "Tesla xStock",
+    "isin": "CH1436219252",
+    "decimals": 8
+  },
+  "PLTR": {
+    "source": "https://assets.backed.fi/products/palantir-xstock",
+    "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+    "name": "Palantir xStock",
+    "isin": "CH1436219625",
+    "decimals": 8
+  },
+  "SPCX": {
+    "source": "https://assets.backed.fi/products/spacex-xstock",
+    "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+    "name": "SpaceX xStock",
+    "isin": "CH1564487366",
+    "decimals": 8
+  },
+  "MSFT": {
+    "source": "https://assets.backed.fi/products/microsoft-xstock",
+    "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+    "name": "Microsoft xStock",
+    "isin": "CH1436219203",
+    "decimals": 8
+  },
+  "GOOGL": {
+    "source": "https://assets.backed.fi/products/alphabet-xstock",
+    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+    "name": "Alphabet xStock",
+    "isin": "CH1436219237",
+    "decimals": 8
+  },
+  "AMZN": {
+    "source": "https://assets.backed.fi/products/amazon-com-xstock",
+    "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+    "name": "Amazon.com xStock",
+    "isin": "CH1436219211",
+    "decimals": 8
+  },
+  "META": {
+    "source": "https://assets.backed.fi/products/meta-xstock",
+    "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+    "name": "Meta xStock",
+    "isin": "CH1436219229",
+    "decimals": 8
+  },
+  "AAPL": {
+    "source": "https://assets.backed.fi/products/apple-xstock",
+    "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+    "name": "Apple xStock",
+    "isin": "CH1436219187",
+    "decimals": 8
+  },
+  "MU": {
+    "source": "https://assets.backed.fi/products/micron-technology-xstock",
+    "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+    "name": "Micron Technology xStock",
+    "isin": "CH1473121320",
+    "decimals": 8
+  },
+  "AVGO": {
+    "source": "https://assets.backed.fi/products/broadcom-xstock",
+    "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+    "name": "Broadcom xStock",
+    "isin": "CH1436219245",
+    "decimals": 8
+  },
+  "ASML": {
+    "source": "https://assets.backed.fi/products/asml-xstock",
+    "mint": "XshuHQ6o6SVpUNawvnnTMxsZ4tacZsNgVCLorv7TkFq",
+    "name": "ASML xStock",
+    "isin": "CH1473121262",
+    "decimals": 8
+  },
+  "TSM": {
+    "source": "https://assets.backed.fi/products/tsmc-xstock",
+    "mint": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
+    "name": "TSMC xStock",
+    "isin": "CH1473121247",
+    "decimals": 8
+  },
+  "RKLB": {
+    "source": "https://assets.backed.fi/products/rocket-lab-xstock",
+    "mint": "XsKSh3QDynp6oms9yHjZXbZo3pKzUBoqUFKPHS2g9Bh",
+    "name": "Rocket Lab xStock",
+    "isin": "CH1473121387",
+    "decimals": 8
+  },
+  "CEG": {
+    "source": "https://assets.backed.fi/products/constellation-energy-corporation-xstock",
+    "mint": "Xssu2cDLdZXZYrq17frTVrb3meumRCAzEf7pXyxoWVN",
+    "name": "Constellation Energy Corporation xStock",
+    "isin": "CH1500008656",
+    "decimals": 8
+  },
+  "COST": {
+    "source": "https://assets.backed.fi/products/costco-xstock",
+    "mint": "XsiRaD8qZm1P3KViowDYFS8rZ8BYT2g7ZEeyztthRye",
+    "name": "Costco xStock",
+    "isin": "CH1473121189",
+    "decimals": 8
+  },
+  "NFLX": {
+    "source": "https://assets.backed.fi/products/netflix-xstock",
+    "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+    "name": "Netflix xStock",
+    "isin": "CH1436219526",
+    "decimals": 8
+  },
+  "SPOT": {
+    "source": "https://assets.backed.fi/products/spotify-technology-xstock",
+    "mint": "Xss3SfGpiR5nhJYsJ7gdd1qiNGxcsr5NX78rmGBDtND",
+    "name": "Spotify Technology xStock",
+    "isin": "CH1580493273",
+    "decimals": 8
+  },
+  "COIN": {
+    "source": "https://assets.backed.fi/products/coinbase-xstock",
+    "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+    "name": "Coinbase xStock",
+    "isin": "CH1436219708",
+    "decimals": 8
+  },
+  "GLD": {
+    "source": "https://assets.backed.fi/products/gold-xstock",
+    "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+    "name": "Gold xStock",
+    "isin": "CH1436219740",
+    "decimals": 8
+  },
+  "SPY": {
+    "source": "https://assets.backed.fi/products/sp500-xstock",
+    "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+    "name": "SP500 xStock",
+    "isin": "CH1436219716",
+    "decimals": 8
+  },
+  "QQQ": {
+    "source": "https://assets.backed.fi/products/nasdaq-xstock",
+    "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+    "name": "Nasdaq xStock",
+    "isin": "CH1436219724",
+    "decimals": 8
+  }
+}

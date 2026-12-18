@@ -1,0 +1,724 @@
+/* Shared materials for the signed-in league, local play and compact previews. */
+#league {
+  --ink: #241c16;
+  --print: #221911;
+  --paper: #faf9f6;
+  --tint: #f6e4d6;
+  --line: #6d44251f;
+  --muted: #695c53;
+  --chip: #f4ece2;
+  --sheet: #fffdf8;
+  --pop: #ff713e;
+  --accent: #ac3812;
+  --deeper: #8f2d10;
+  --punch: linear-gradient(165deg, #ff995e 0%, #ff7741 49%, #ff6536 100%);
+  --punch-depth: inset 0 1.5px 1px #ffe6baa6, inset 0 -2px 2px #ae31073d, 0 5px 13px -5px #e4491445;
+  --well: inset 0 1px 3px #4d1c0510, inset 0 0 0 1px #6b3b1b24, 0 1px 0 #ffffffb8;
+  --paper-lift: inset 0 1px 0 #ffffffdc, 0 1px 1px #58260610, 0 12px 32px -15px #7a371d2b;
+  --bar-edge:
+    inset 0 1px 1px #fff, inset 1px 0 1px #fffcf4e0, inset -1px 0 1px #fffcf4cf, inset 0 -1px 1px #fff8ea;
+}
+#league .appBar {
+  display: contents;
+}
+#league .desktopBrand,
+#league .desktopActions,
+#league .gameHeading {
+  display: none;
+}
+#league h1,
+#league h2 {
+  letter-spacing: -0.038em;
+}
+#league .five h1,
+#league .dealView h2 {
+  letter-spacing: -0.036em;
+}
+#league .heroBar {
+  gap: 8px;
+  min-height: 63px;
+}
+#league .heroBar .brand {
+  font-size: 23px;
+  gap: 6px;
+}
+#league .brand {
+  letter-spacing: -0.049em;
+}
+#league button {
+  transition:
+    transform 0.22s var(--spring),
+    color 0.16s,
+    background-color 0.18s,
+    box-shadow 0.22s;
+  -webkit-touch-callout: none;
+}
+#league button:active:not(:disabled) {
+  transform: scale(0.964);
+}
+#league .round,
+#league .circle,
+#league .addStock,
+#league .dateControl,
+#league .playfriends,
+#league .lightLink,
+#league .addPitch,
+#league .filters button,
+#league .sizeChips button,
+#league .rivals button {
+  border: none;
+  color: var(--ink);
+  background: var(--glass);
+  box-shadow: var(--lift);
+  border-radius: 999px;
+}
+#league .addStock {
+  box-shadow:
+    var(--lift),
+    0 0 0 0.75px #7a472322;
+}
+#league .addStock.on,
+#league .filters button.active,
+#league .sizeChips button[aria-pressed='true'],
+#league .rivals button[aria-pressed='true'] {
+  background: var(--smoke);
+  box-shadow: var(--smoke-depth);
+  color: #fffcf8;
+}
+#league .heroBar .playfriends,
+#league .lightLink,
+#league .dateControl {
+  -webkit-backdrop-filter: blur(12px) saturate(138%);
+  backdrop-filter: blur(12px) saturate(138%);
+}
+#league .dateControl {
+  border-radius: 18px;
+  padding: 6px 11px;
+}
+#league .playfriends {
+  min-width: 0;
+  min-height: 38px;
+  padding-inline: 15px;
+  font-weight: 625;
+}
+#league .addPitch {
+  color: var(--deeper);
+}
+#league .circle,
+#league .round {
+  width: 39px;
+  height: 39px;
+}
+#league .pitcher .circle {
+  background: var(--glass);
+}
+#league .playfriends > span {
+  white-space: nowrap;
+  min-width: 0;
+}
+#league .seg,
+#league .countPicker {
+  border-radius: 22px;
+  background: #6340210d;
+  box-shadow: var(--well);
+}
+#league .seg button,
+#league .countPicker button {
+  border-radius: 20px;
+}
+#league .seg button.selected,
+#league .countPicker .active {
+  background: var(--glass);
+  background-color: #fffdf9;
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+/* One travelling lens per rail. The sliding position follows the pointer until
+   release. The buttons retain their own hit areas and focus outlines. */
+#league .rail {
+  --rim: 5px;
+  --delta: var(--sliding, var(--slot));
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
+  border-radius: 999px;
+  padding: var(--rim);
+  border: none;
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  background: linear-gradient(125deg, #fffdf79e, #fff7f261 62%, #fff9f394), #fffcf977;
+  -webkit-backdrop-filter: var(--lens-filter);
+  backdrop-filter: var(--lens-filter);
+  box-shadow:
+    var(--bar-edge),
+    0 0 0 0.65px #57260b12,
+    0 2px 4px #6524020c,
+    0 6px 21px #63240512,
+    0 11px 42px -10px #5318031c;
+}
+#league .rail:before {
+  content: '';
+  position: absolute;
+  inset: var(--rim) auto var(--rim) var(--rim);
+  width: calc((100% - var(--rim) * 2) / var(--count));
+  border-radius: inherit;
+  transform: translate3d(calc(var(--delta) * 100%), 0, 0);
+  background: linear-gradient(152deg, #fff6e5bd, #ffc59f91 58%, #ffbb8c80), #ff793a26;
+  box-shadow:
+    var(--edge),
+    inset 0 -2px 4px #ff9e563d,
+    0 1px 4px #78330914,
+    0 0 0 0.5px #9d380619;
+  z-index: -1;
+  transition:
+    transform 0.4s cubic-bezier(0.19, 0.86, 0.23, 1.12),
+    scale 0.23s var(--spring),
+    background 0.22s;
+}
+#league .rail[data-sliding]:before {
+  transition: scale 0.24s var(--spring);
+  scale: 1.075;
+  transform-origin: calc(50% + var(--delta) * 100%) 50%;
+}
+#league .rail[data-sliding] button {
+  cursor: grabbing;
+}
+#league .rail button {
+  border-radius: inherit;
+  white-space: nowrap;
+  min-width: 0;
+  outline-offset: -2px;
+  color: #514940;
+  background: none;
+  box-shadow: none;
+}
+#league .rail button > * {
+  pointer-events: none;
+}
+#league .rail button:active {
+  transform: scale(0.94);
+}
+#league .tabs button {
+  font-weight: 555;
+  gap: 3px;
+  font-size: 11.75px;
+  letter-spacing: -0.17px;
+}
+#league .tabs button.current {
+  color: #982c07;
+  font-weight: 680;
+}
+#league .tabs .current svg {
+  fill: currentColor;
+  fill-opacity: 0.09;
+  stroke-width: 2.15;
+}
+#league .todayTabs {
+  --rim: 4px;
+  background: linear-gradient(106deg, #fffdfb4a, #fffcf236 60%, #fff9f343), #975c3b1a;
+  box-shadow:
+    var(--edge),
+    0 1px 2px #5b290719,
+    0 7px 20px -12px #6d20082e;
+}
+#league .todayTabs:before {
+  background: linear-gradient(145deg, #ffffffed, #fffcf8dd), #fff8f54a;
+  box-shadow:
+    var(--lift),
+    0 2px 6px #75290a12;
+}
+#league .todayTabs button {
+  font-size: clamp(11.9px, 3.38vw, 14px);
+  min-height: 37px;
+  letter-spacing: -0.14px;
+  color: #3c251c;
+  font-weight: 560;
+}
+#league .todayTabs button[aria-pressed='true'] {
+  color: #20170f;
+  font-weight: 690;
+  background: none;
+}
+#league .todayTabs button :where(small, svg, .completed) {
+  display: none;
+}
+
+/* Keep the play area still. The tint distinguishes the player at a handoff. */
+#league [data-colour='1'] {
+  --tint: #f7e5ec;
+}
+#league [data-colour='2'] {
+  --tint: #e8efd3;
+}
+#league :is(.mast, .bill, .raceHero, .passView) {
+  background-color: var(--tint);
+  background-image: linear-gradient(139deg, #fffaf5a8, transparent 86%);
+  box-shadow:
+    inset 0 -1px 0 #ffffff6b,
+    0 1px 2px #51351a0b;
+  border-radius: 0 0 30px 30px;
+}
+#league .bill:after {
+  display: none;
+}
+#league .billBody {
+  padding-bottom: 16px;
+}
+#league .mast {
+  padding-bottom: 23px;
+}
+#league .morning {
+  padding-bottom: 16px;
+}
+#league .slot,
+#league .runSteps > span {
+  background: #fff7e834;
+  box-shadow: inset 0 1px 0 #fff4dd4d;
+  border: 1px dashed #511f065e;
+  border-radius: 16px;
+}
+#league .slot.in {
+  border: 0;
+  background: #fffbf6cf;
+  box-shadow: var(--lift);
+}
+#league .runSteps > span {
+  border-radius: 12px;
+}
+#league .runSteps > span.nextUp {
+  color: #fffdf6;
+  border: 0;
+  background: var(--smoke);
+  box-shadow: var(--smoke-depth);
+}
+#league .runSteps > span.won {
+  background: #def29feb;
+  box-shadow: var(--lift);
+  border: none;
+}
+#league .runSteps > span.lost {
+  background: #ffddd2eb;
+  box-shadow: var(--lift);
+  border: none;
+}
+#league .passView {
+  border-radius: 0;
+}
+#league .termSheet {
+  color: #fffdf7;
+  border-radius: 27px;
+  background:
+    radial-gradient(ellipse 90% 110% at 109% -4%, #773e2475, transparent 85%),
+    linear-gradient(155deg, #392d26, #211a16 54%, #251610);
+  box-shadow:
+    inset 0 1.5px 1px #ffffff4d,
+    inset 0 0 0 1px #1f0e051a,
+    0 12px 28px -14px #49210f52;
+}
+#league .termSheet .bidNum {
+  color: #ff8b56;
+}
+#league .termSheet .spread > button {
+  color: #ffecdbcc;
+}
+#league .priceDial {
+  --thumb-line: #ffffffde;
+  --thumb-base: #fffaef96;
+}
+#league .tabs.rail {
+  background: linear-gradient(125deg, #fffdf7aa, #fff7f24a 60%, #fff9f37a), #fffcf96b;
+}
+#league .priceDial input::-webkit-slider-thumb {
+  width: 32px;
+  height: 26px;
+  border-radius: 18px;
+  border: 1px solid var(--thumb-line);
+  background: linear-gradient(146deg, #fff, #fffdf8ad 47%, #fff3e0b0), var(--thumb-base);
+  box-shadow:
+    inset 0 -1.25px 3px #994c283d,
+    inset 0 2px 2px white,
+    0 1px 2px #32170735,
+    0 4px 10px #5c210641;
+  transition: transform 0.24s var(--spring);
+}
+#league .priceDial input:active::-webkit-slider-thumb {
+  transform: scale(1.13);
+  background: #ffffffac;
+}
+#league .priceDial input::-moz-range-thumb {
+  width: 31px;
+  height: 25px;
+  border-radius: 18px;
+  border: 1px solid var(--thumb-line);
+  background: linear-gradient(146deg, #fff, #fffdf8ad 47%, #fff3e0b0), var(--thumb-base);
+  box-shadow:
+    inset 0 -1px 3px #994c283d,
+    inset 0 2px 2px white,
+    0 1px 2px #32170735,
+    0 4px 10px #5c210641;
+}
+#league .priceDial:before {
+  left: 16px;
+  right: 16px;
+}
+#league .bidSlip {
+  background:
+    radial-gradient(ellipse 90% 100% at 8% 4%, #fff6c68f, transparent),
+    linear-gradient(130deg, #f1f6b3, #dded9d 50%, #c8e47e);
+  box-shadow: var(--paper-lift);
+  border-radius: 25px;
+}
+#league .playCard {
+  background: linear-gradient(165deg, #ffffffbe, #fffdf6ad);
+  border: 1px solid #fffafaab;
+  box-shadow:
+    var(--lift),
+    0 2px 7px #54200010;
+  border-radius: 24px;
+}
+#league .cardArt {
+  background: linear-gradient(139deg, #fff9ef75, transparent 77%), var(--wash);
+  box-shadow: var(--edge);
+  border-radius: 23px 23px 0 0;
+}
+#league .cardArt .assetLogo {
+  box-shadow:
+    0 3px 10px #5e19071c,
+    0 0 0 5px #fff8ee54,
+    0 0 0 6px #fffffe73;
+}
+#league .cardArt .suit {
+  font-weight: 550;
+  left: 14px;
+  top: 10px;
+}
+#league .versus {
+  box-shadow: var(--lift);
+}
+#league
+  :is(
+    .termSheet,
+    .receipt,
+    .quoteBlock,
+    .breakdown,
+    .tile,
+    .blank,
+    .growth,
+    .coach,
+    .tradeQuote,
+    .walletWarning,
+    .bidSlip,
+    .marketRow
+  ) {
+  overflow-wrap: anywhere;
+}
+#league :is(.quoteBlock, .breakdown, .tile, .blank, .growth, .coach, .operator .receipt) {
+  background: linear-gradient(130deg, #ffffff94, transparent), #f2e6da96;
+  border-radius: 21px;
+  box-shadow: inset 0 0 0 1px #67300b0c;
+}
+#league .rowIcon {
+  background: #f6e9db;
+  box-shadow: var(--edge);
+  border-radius: 15px;
+}
+#league .walletRow {
+  border-radius: 24px;
+  background: #fffaf5ad;
+  border-color: #fff9ef;
+  box-shadow: var(--lift);
+}
+#league .tradeQuote,
+#league .walletWarning {
+  border-radius: 22px;
+}
+#league .walletWarning {
+  background: #fff0d9;
+}
+#league .walletWarning small,
+#league .walletWarning p {
+  color: #523820;
+}
+
+/* Actions, sheets and real-money controls use the same edge light. */
+#league :is(.primary, .softBtn, .limeBtn, .dockMain, .backPick) {
+  border-radius: 999px;
+  position: relative;
+  isolation: isolate;
+}
+#league .primary,
+#league .mast .limeBtn,
+#league .passView .limeBtn,
+#league .bidSlip .primary,
+#league .backPick,
+#league .runAction .primary {
+  background: var(--smoke);
+  box-shadow: var(--smoke-depth);
+  color: #fffaf5;
+}
+#league .termSheet .primary,
+#league .dockMain,
+#league .limeBtn {
+  background: var(--punch);
+  box-shadow: var(--punch-depth);
+  color: #27150d;
+}
+#league .softBtn,
+#league .bidSlip .softBtn,
+#league .coach .softBtn {
+  background: var(--glass);
+  box-shadow:
+    var(--lift),
+    0 0 0 0.55px #5f3b240f;
+  color: var(--ink);
+  border: none;
+}
+#league :is(.primary, .softBtn, .limeBtn, .dockMain, .playfriends, .rail, .slot, .playCard)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--glow);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#league .playfriends {
+  position: relative;
+}
+#league :is(.primary, .softBtn, .limeBtn, .dockMain, .playfriends, .rail, .slot, .playCard):active::after {
+  opacity: 0.42;
+}
+#league .dock,
+#league .toast {
+  background: linear-gradient(160deg, #514137a6, #211a15d6), #1a110dba;
+  box-shadow:
+    var(--smoke-depth),
+    0 5px 22px #31160b1a;
+  -webkit-backdrop-filter: var(--lens-filter);
+  backdrop-filter: var(--lens-filter);
+  border-radius: 32px;
+}
+#league .toast {
+  font-size: 14px;
+  max-width: calc(100% - 32px);
+  line-height: 1.36;
+  text-align: center;
+  border-radius: 24px;
+}
+#league .dock {
+  padding: 8px 8px 8px 17px;
+}
+#league input:not([type='range']):not([type='checkbox']),
+#league select,
+#league textarea {
+  background: linear-gradient(160deg, #fff9f4e0, #fffffff0);
+  box-shadow: var(--well);
+  border-radius: 16px;
+  border: 0;
+}
+#league input:not([type='range']):not([type='checkbox']):focus,
+#league select:focus,
+#league textarea:focus {
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 0 0 4px #ff742323;
+}
+#league :is(input, textarea)::placeholder {
+  color: #76665c;
+}
+#league input[type='checkbox'] {
+  border-radius: 4px;
+  flex: none;
+  accent-color: var(--accent);
+}
+#league .search select {
+  font-size: 16px;
+}
+#league dialog {
+  border: 1px solid #ffffffad;
+  background: linear-gradient(134deg, #ffffff83, #fff9f46b 65%, #fff9f58f), #fff8eee6;
+  box-shadow:
+    var(--edge),
+    inset 0 0 7px #fff8,
+    0 28px 110px -20px #4019044d;
+  -webkit-backdrop-filter: blur(29px) saturate(125%);
+  backdrop-filter: blur(29px) saturate(125%);
+  border-radius: 32px;
+  padding-inline: var(--pad);
+}
+#league dialog::backdrop {
+  background: #2e180d54;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+#league .sheetHead {
+  margin-inline: calc(-1 * var(--pad));
+  padding-inline: var(--pad);
+  padding-block: 16px 13px;
+  background: linear-gradient(#fffcf8f7, #fff9f2dc);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+#league dialog:focus {
+  outline: none;
+}
+#league dialog h2 {
+  font-size: clamp(22px, 6.1vw, 28px);
+}
+#league .sheetHead .round {
+  flex: none;
+}
+#league input[type='range'] {
+  accent-color: #ec5d29;
+}
+#league .marketRow .assetLogo {
+  box-shadow:
+    0 0 0 1px #592b100e,
+    0 2px 6px #6526000a;
+}
+#league .addStock.on {
+  color: #fff9f3;
+}
+#league .compareChoice {
+  background: var(--glass);
+  box-shadow: var(--lift);
+  border: none;
+  border-radius: 22px;
+}
+#league .choiceRow,
+#league .marketRow,
+#league .holding {
+  border-color: var(--line);
+}
+#league .filters {
+  flex-wrap: wrap;
+}
+#league .filters button {
+  flex: 1;
+  padding-inline: 8px;
+  min-height: 39px;
+}
+#league .choiceRow .inline,
+#league .choiceRow .expand {
+  min-width: 0;
+}
+#league .choiceRow b,
+#league .choiceRow strong {
+  line-height: 1.25;
+}
+@media (hover: hover) and (pointer: fine) {
+  #league
+    :is(
+      .playCard,
+      .primary,
+      .softBtn,
+      .playfriends,
+      .limeBtn,
+      .addStock,
+      .round,
+      .circle,
+      .slot,
+      .filters button,
+      .dateControl,
+      .walletRow,
+      .addPitch
+    ):hover:not(:disabled) {
+    transform: translateY(-1.5px);
+  }
+  #league
+    :is(.primary, .softBtn, .limeBtn, .dockMain, .playfriends, .slot, .playCard):hover:not(
+      :disabled
+    ):after {
+    opacity: 0.25;
+  }
+  #league .rail:hover:after {
+    opacity: 0.24;
+  }
+  #league .choiceRow:hover,
+  #league .marketRow:hover {
+    background: #ffffff6e;
+  }
+  #league .rail button:not(.current):hover {
+    background: #ffffff42;
+  }
+  #league .priceDial input:hover {
+    cursor: grab;
+  }
+  #league .priceDial input:active {
+    cursor: grabbing;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #league *,
+  #league *:before,
+  #league *:after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  #league button:active,
+  #league button:hover,
+  #league .priceDial input:active::-webkit-slider-thumb {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #league .tabs.rail,
+  #league .todayTabs.rail,
+  #league dialog[open],
+  #league .sheetHead {
+    background: #fffaf2;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    outline: 1px solid #51382180;
+  }
+  #league .tabs.rail:before,
+  #league .todayTabs.rail:before {
+    background: #ffcfac;
+    box-shadow: inset 0 0 0 1.5px #9f451d;
+  }
+  #league .dock,
+  #league .toast {
+    background: var(--print);
+  }
+  #league .heroBar .playfriends,
+  #league .lightLink,
+  #league .dateControl,
+  #league dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #league .bidSlip,
+  #league .walletRow,
+  #league .playCard {
+    background: var(--sheet);
+    outline: 1px solid var(--muted);
+  }
+  #league .rail .current {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #league .tabs.rail,
+  #league dialog {
+    background: var(--sheet);
+  }
+}
+@media (forced-colors: active) {
+  #league .rail .current,
+  #league .filters .active,
+  #league .seg .selected {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  #league .rail button {
+    color: ButtonText;
+  }
+}

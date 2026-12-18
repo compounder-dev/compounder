@@ -1,0 +1,50 @@
+[
+  {
+    "id": "MSFT",
+    "date": "2026-04-29",
+    "body": "Azure and other cloud sales grew 40% in a year.",
+    "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q3/press-release-webcast"
+  },
+  {
+    "id": "PLTR",
+    "date": "2026-05-04",
+    "body": "US business customers spent $595M, up 133% in a year.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000026/a2026q1ex991pressrelease.htm"
+  },
+  {
+    "id": "TSLA",
+    "date": "2026-07-02",
+    "body": "Tesla deployed 13.5 GWh of energy storage in Q2.",
+    "url": "https://ir.tesla.com/press-release/tesla-second-quarter-2026-production-deliveries-and-deployments"
+  },
+  {
+    "id": "CEG",
+    "date": "2026-01-07",
+    "body": "Buying Calpine brought generating capacity to 55 GW.",
+    "url": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-completes-calpine-transaction-powering-americas"
+  },
+  {
+    "id": "RKLB",
+    "date": "2026-08-10",
+    "body": "The order book reached $2.36B on $234M in Q2 sales.",
+    "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-second-quarter-2026-financial-results-posts"
+  },
+  {
+    "id": "AMZN",
+    "date": "2024-10-31",
+    "body": "AWS made $10.4B in operating profit in one quarter.",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2024/Amazon-com-Announces-Third-Quarter-Results/"
+  },
+  {
+    "id": "COST",
+    "date": "2024-12-12",
+    "body": "Members paid $1.17B in fees in just 12 weeks.",
+    "url": "https://investor.costco.com/news/news-details/2024/Costco-Wholesale-Corporation-Reports-First-Quarter-Fiscal-Year-2025-Operating-Results/default.aspx"
+  },
+  {
+    "id": "AVGO",
+    "date": "2026-09-02",
+    "body": "AI chips brought in $16.7B, up 221% in one year.",
+    "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial"
+  }
+]

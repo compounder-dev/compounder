@@ -1,0 +1,30 @@
+{
+  "name": "compounder-league",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.cloud.json --noEmit",
+    "build": "npm run typecheck && node tools/build.mjs",
+    "test": "npm run build && node tests/logic.mjs && node tests/daily.mjs && node tests/phone.cjs && node tests/surfaces.cjs",
+    "integration": "npm run build && node tests/phone.cjs --sandbox",
+    "test:quotes": "node tests/wallet.cjs",
+    "test:accounts": "node tests/integration.cjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1192.0",
+    "@aws-sdk/client-dynamodb": "^3.1192.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "^0.25.6",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "simple-icons": "^16.41.0",
+    "typescript": "^5.8.3"
+  }
+}

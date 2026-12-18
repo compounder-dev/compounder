@@ -1,0 +1,32 @@
+/* Shared optical surfaces. Backdrop filters apply only to the moving or
+   elevated controls, keeping the underlying figures in the reading layer. */
+:where(.gate, #league, .settle) {
+  --edge:
+    inset 0 1px 0 0 #fffefbea, inset 1px 0 0 0 #ffffff95, inset -1px 0 0 0 #ffffff70,
+    inset 0 -1px 0 0 #ffffffbf;
+  --glass: linear-gradient(146deg, #ffffff96, #fffcf830 46%, #ffffff67), #fffaf24d;
+  --lift:
+    var(--edge), inset 0 -2px 5px #82411408, 0 3px 8px #713a1909, 0 10px 24px -9px #60280924,
+    0 0 0 0.6px #63360f12;
+  --smoke: linear-gradient(174deg, #453c36c9 0%, #261d18eb 58%, #1e1713ee), #1e1612de;
+  --smoke-depth:
+    inset 0 1.4px 1.2px #ffffff54, inset 1px 0 1px #ffffff1a, inset 0 -1px 1px #07050491, 0 1px 1px #0001,
+    0 8px 17px -6px #371c104d;
+  --lens-filter: saturate(155%) blur(22px);
+  --spring: cubic-bezier(0.2, 0.85, 0.32, 1.16);
+  --glow: radial-gradient(130px 65px at var(--light-x, 30%) var(--light-y, 0%), #ffffff4d, transparent);
+}
+:where(.gate, #league, .settle) .lens {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--lens-filter);
+  backdrop-filter: var(--lens-filter);
+  box-shadow: var(--lift);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :where(.gate, #league, .settle) {
+    --glass: #fffcf6;
+    --lens-filter: none;
+    --smoke: #241b15;
+    --glow: none;
+  }
+}

@@ -1,0 +1,111 @@
+#league {
+  max-width: 406px;
+  --paper: var(--background);
+  --line: var(--border);
+  --ink: var(--foreground);
+  --chip: var(--secondary);
+  --sheet: var(--card);
+  --muted: var(--muted-foreground);
+  --up: var(--success);
+  --loss: var(--destructive);
+  --deeper: var(--foreground);
+}
+#league .frame {
+  display: flex;
+  flex-direction: column;
+}
+#league #scroll {
+  height: 691px;
+  overflow: auto;
+}
+#league .bill,
+#league .mast,
+#league .raceHero,
+#league .passView {
+  border-radius: var(--radius);
+}
+#league .bill:after {
+  display: none;
+}
+#league .market,
+#league .inner {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+#league .tabs {
+  background: none;
+}
+#league .tabs button.current,
+#league .bolded,
+#league .holding .bare.fav {
+  color: var(--ink);
+}
+#league .tabs button.current svg {
+  fill: currentColor;
+}
+#league .dock,
+#league .toast {
+  background: var(--foreground);
+  color: var(--background);
+}
+#league input:not([type='range']),
+#league textarea,
+#league select {
+  background: var(--background);
+}
+#league dialog {
+  bottom: auto;
+  top: 12px;
+  max-height: 689px;
+  border-radius: var(--radius);
+  max-width: min(398px, 96%);
+}
+#league .standing .rnk {
+  color: var(--ink) !important;
+}
+#league .passView {
+  min-height: 657px;
+}
+#league .marketRow {
+  min-height: 68px;
+}
+
+#league .dockMain,
+#league .limeBtn,
+#league .mast .limeBtn,
+#league .passView .limeBtn {
+  color: var(--print);
+  background: var(--note);
+}
+#league .passView .limeBtn,
+#league .mast .limeBtn {
+  color: #fff7e5;
+  background: var(--print);
+}
+#league .standing .positive {
+  color: var(--foreground);
+}
+#league .challenge {
+  background: var(--print);
+}
+#league .marketRow .addStock.on {
+  border-color: var(--foreground);
+}
+#league .chart text {
+  fill: var(--muted-foreground);
+}
+#league .primary {
+  background: var(--note);
+  color: var(--print);
+}
+#league .seg button.selected {
+  color: var(--foreground);
+}
+#league .filters button.active,
+#league .countPicker .active {
+  color: var(--background);
+  background: var(--foreground);
+}
+#league .event {
+  border-left-color: var(--pop);
+}

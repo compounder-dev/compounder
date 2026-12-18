@@ -1,0 +1,226 @@
+[
+  {
+    "id": "ANTH",
+    "date": "2025-09-02",
+    "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+    "title": "Who pays for Claude?",
+    "body": "Anthropic counted over 300,000 business customers. Accounts spending at a $100k annual pace had grown almost sevenfold in a year."
+  },
+  {
+    "id": "REPL",
+    "date": "2025-09-10",
+    "url": "https://replit.com/news/funding-announcement-series-c",
+    "title": "From $2.8M to $150M",
+    "body": "That’s how fast Replit said its annualised revenue rose in under a year. The next question for an app builder is how many people still pay after they ship."
+  },
+  {
+    "id": "AMD",
+    "date": "2025-11-04",
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1265/amd-reports-third-quarter-2025-financial-results",
+    "title": "A $9.2B quarter",
+    "body": "AMD’s revenue rose 36% year over year. Did its share price already assume it could take a bigger piece of the data centre market?"
+  },
+  {
+    "id": "NVDA",
+    "date": "2025-11-19",
+    "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2026/default.aspx",
+    "title": "Nine dollars in ten",
+    "body": "Data centres brought in $51.2B of NVIDIA’s $57B in quarterly sales. What happens if just a few big customers pause spending?"
+  },
+  {
+    "id": "HRVY",
+    "date": "2025-12-04",
+    "url": "https://www.harvey.ai/blog/andreessen-horowitz-leads-dollar160m-investment-in-harvey",
+    "title": "Already in big law",
+    "body": "Harvey reported that over half the firms in the Am Law 100 used it. The next sale could be more seats at the same firm."
+  },
+  {
+    "id": "LOVE",
+    "date": "2025-12-18",
+    "url": "https://lovable.dev/blog/series-b",
+    "title": "An unusual investor",
+    "body": "NVIDIA’s venture arm joined Lovable’s $330M round. A bet on people building more apps could also mean more demand for chips."
+  },
+  {
+    "id": "DECA",
+    "date": "2026-01-27",
+    "url": "https://decagon.ai/blog/series-d-announcement",
+    "title": "A hundred new customers",
+    "body": "Decagon said more than 100 new enterprise customers signed up over its fiscal year, including Avis Budget Group and Block."
+  },
+  {
+    "id": "ELVN",
+    "date": "2026-02-04",
+    "url": "https://elevenlabs.io/blog/series-d",
+    "title": "What’s a voice worth?",
+    "body": "ElevenLabs said it ended 2025 with over $330M in recurring revenue at an annual rate. Investors valued the whole company at $11B in February."
+  },
+  {
+    "id": "MERI",
+    "date": "2026-02-11",
+    "url": "https://techcrunch.com/2026/02/11/meridian-ai-raises-17-million-to-remake-the-agentic-spreadsheet/",
+    "title": "A spreadsheet with $17M behind it",
+    "body": "Meridian emerged with $17M in funding and a reported $100M valuation. How hard is it to persuade a finance team to move its spreadsheets?"
+  },
+  {
+    "id": "ANTH",
+    "date": "2026-02-12",
+    "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+    "title": "$14B at February’s pace",
+    "body": "That’s a year of sales at the current rate. Holding that pace through the next twelve months is another question."
+  },
+  {
+    "id": "REPL",
+    "date": "2026-03-11",
+    "url": "https://replit.com/news/funding-announcement",
+    "title": "A new $400M round",
+    "body": "The round valued Replit at $9B. Management was targeting $1B in annual recurring revenue by year end. Would you have paid for that target in March?"
+  },
+  {
+    "id": "HRVY",
+    "date": "2026-03-25",
+    "url": "https://www.harvey.ai/blog/harvey-raises-at-dollar11-billion-valuation-to-scale-agents-across-law-firms-and-enterprises",
+    "title": "Lawyers in 60+ countries",
+    "body": "Harvey counted more than 1,300 customers. The hard part of expanding legal software is that the rules change with each market."
+  },
+  {
+    "id": "OPEN",
+    "date": "2026-03-31",
+    "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+    "title": "900M weekly users",
+    "body": "OpenAI also reported more than 50M subscribers. How many of those free users could it convert before the next big compute bill?"
+  },
+  {
+    "id": "TSLA",
+    "date": "2026-04-02",
+    "url": "https://ir.tesla.com/press-release/tesla-first-quarter-2026-production-deliveries-and-deployments",
+    "title": "50,363 more cars built than delivered",
+    "body": "Tesla built 408,386 vehicles and delivered 358,023 in Q1. How much was timing and how much was demand?"
+  },
+  {
+    "id": "ASML",
+    "date": "2026-04-15",
+    "url": "https://www.asml.com/en/news/press-releases/2026/q1-2026-financial-results",
+    "title": "The machines behind the chips",
+    "body": "ASML took in €8.8B of sales and earned €2.8B in the quarter. A wave of new chip factories can matter more here than any single chip design."
+  },
+  {
+    "id": "TSM",
+    "date": "2026-04-16",
+    "url": "https://investor.tsmc.com/english/quarterly-results/2026/q1",
+    "title": "What’s left after manufacturing?",
+    "body": "TSMC reported a 66.2% gross margin on US$35.9B in quarterly sales. That left about 66 cents per dollar before operating costs and taxes."
+  },
+  {
+    "id": "AMD",
+    "date": "2026-05-05",
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1284/amd-reports-first-quarter-2026-financial-results",
+    "title": "Two ways to read $10.25B",
+    "body": "Revenue grew 38% versus a year earlier. It was nearly flat compared with the immediately preceding quarter."
+  },
+  {
+    "id": "RKLB",
+    "date": "2026-05-07",
+    "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-first-quarter-2026-financial-results",
+    "title": "More than ten quarters of work?",
+    "body": "Rocket Lab reported over $2.2B in orders still to fulfil alongside roughly $200M in quarterly sales. Delivering those orders takes time."
+  },
+  {
+    "id": "NVDA",
+    "date": "2026-05-20",
+    "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/",
+    "title": "Data centres did the work",
+    "body": "NVIDIA reported $81.6B in sales. Data centres accounted for $75.2B, up 92% in a year."
+  },
+  {
+    "id": "ANTH",
+    "date": "2026-05-28",
+    "url": "https://www.anthropic.com/news/series-h",
+    "title": "Claude needed more chips",
+    "body": "Anthropic put its sales pace above $47B a year. It also named Amazon, Google, Broadcom and SpaceX in deals for more computing power."
+  },
+  {
+    "id": "AVGO",
+    "date": "2026-06-03",
+    "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-second-quarter-fiscal-year-2026-financial",
+    "title": "The other AI chips",
+    "body": "AI semiconductors brought Broadcom $10.8B, up 143% in a year. That was nearly half the company’s quarterly sales."
+  },
+  {
+    "id": "MU",
+    "date": "2026-06-24",
+    "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
+    "title": "A swing in the memory cycle",
+    "body": "Micron reported $41.46B in quarterly sales, up from $23.86B just one quarter earlier. How long could memory prices and demand keep that up?"
+  },
+  {
+    "id": "LOVE",
+    "date": "2026-08-12",
+    "url": "https://lovable.dev/blog/series-c",
+    "title": "60 million projects",
+    "body": "Lovable reported 900M monthly visits to apps built on its platform. How many builders need to pay to support a $13.3B valuation?"
+  },
+  {
+    "id": "HRVY",
+    "date": "2026-09-09",
+    "url": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
+    "title": "A $550M raise",
+    "body": "Harvey had just released a way to test legal AI agents. Would a better score matter more to a law firm than an existing supplier relationship?"
+  },
+  {
+    "id": "TSLA",
+    "date": "2026-10-02",
+    "url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+    "title": "Deliveries outran production",
+    "body": "Tesla delivered 486,532 vehicles while building 464,391. That reversed the gap seen in the first quarter."
+  },
+  {
+    "id": "PLTR",
+    "date": "2026-11-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/a2026q3ex991pressrelease.htm",
+    "title": "Companies outspent government",
+    "body": "US commercial sales reached $984M for the quarter, ahead of $953M from US government deals. Which customer do you think stays longer?"
+  },
+  {
+    "id": "AMD",
+    "date": "2026-11-03",
+    "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+    "title": "One chipmaker, two stories",
+    "body": "Data centre revenue grew 97% in a year. Client and gaming sales fell 8% over the same period. Total revenue still rose 45%."
+  },
+  {
+    "id": "RKLB",
+    "date": "2026-11-09",
+    "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts",
+    "title": "A $3.57B order book",
+    "body": "Quarterly sales reached $268M. The backlog is work still to deliver, so a delay on one big project can change the picture."
+  },
+  {
+    "id": "NVDA",
+    "date": "2026-11-17",
+    "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+    "title": "Over $100B from data centres",
+    "body": "NVIDIA reported $107.6B in quarterly data centre sales, up 110% from a year earlier. Its total sales were $115.8B."
+  },
+  {
+    "id": "AMD",
+    "date": "2026-12-15",
+    "title": "Cheaper models on local chips",
+    "body": "AMD opened its Hyperloom tuning tool to select Radeon and Ryzen chips. Developers can now try to speed up model inference on a workstation.",
+    "url": "https://newsroom.amd.com/news/amd-hyperloom-expands-to-select-radeon-gpus-and-ryzen-ai-max/"
+  },
+  {
+    "id": "MU",
+    "date": "2026-12-16",
+    "title": "The memory in Apple’s 5G modem",
+    "body": "The deal covers about $8.5B in commitments. Micron expects production in Virginia to start in 2028 and continue past 2030.",
+    "url": "https://investors.micron.com/news/press-release/2026/Micron-and-Apple-Expand-Partnership-with-American-made-Memory/default.aspx"
+  },
+  {
+    "id": "DBRX",
+    "date": "2026-12-16",
+    "title": "A shared language for AI agents",
+    "body": "Databricks announced $4B in new funding. Its annualised sales pace crossed $8B, growing more than 70% in a year.",
+    "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+  }
+]
