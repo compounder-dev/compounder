@@ -48,6 +48,21 @@ const bogus = await fetch(host + '/api/auth', {
   }),
 })
 assert.equal(bogus.status, 400)
+// Joining by mobile number needs the host's link too. These made-up details open nothing.
+const stranger = await fetch(host + '/api/auth', {
+  method: 'POST',
+  headers: { Origin: host, 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    action: 'join',
+    invite: 'bogus',
+    name: 'Test',
+    phone: '+27820000000',
+    pin: '2580',
+  }),
+})
+assert.equal(stranger.status, 400)
+assert.equal((await stranger.json()).message, 'Open the private signup link from the league host.')
+assert.ok(entry.includes('/join.js'))
 const wallet = JSON.parse(readFileSync('cache/aws/stack.json', 'utf8')).find(
   (x) => x.OutputKey === 'Trading',
 ).OutputValue

@@ -54,7 +54,7 @@ const links = keys.map(
 const privateLinks = keysDir + '/Compounder-Access.md'
 writeFileSync(
   privateLinks,
-  '# Compounder · Private invitations\n\nKeep the first signup link private. Use it once to register the host account. Share only the second link with friends. Each person chooses their own email and password. After verification, everyone signs in at ' +
+  '# Compounder · Private invitations\n\nKeep the first signup link private. Use it once to register the host account. Share only the second link with friends. Each person picks a display name, enters their mobile number and chooses a 4-digit PIN. Nothing is sent to the number and there is no code to wait for. Everyone signs in with their number and PIN at ' +
     host +
     '. The host can also copy the friend invite in League.\n\n' +
     links.join('\n'),
@@ -72,7 +72,7 @@ writeFileSync(
     host +
     '/#join=' +
     keys[1] +
-    '\n\nUse your email, pick a display name and enter the code in your inbox. You’re in.\n',
+    '\n\nPick a display name, enter your mobile number and choose a 4-digit PIN. You’re in.\n',
   { mode: 0o600 },
 )
 chmodSync(shareFile, 0o600)
@@ -92,6 +92,7 @@ const release = hash(
     [
       'handler.ts',
       'auth.ts',
+      'phone.ts',
       'join.js',
       'enter.html',
       'access.ts',

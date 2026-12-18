@@ -9,7 +9,9 @@ const main = 'https://league.example.invalid',
   trade = 'https://swap.example.invalid'
 // This module only builds a local test double into an ephemeral directory.
 // No credentials, network listener or production storage are used.
-async function sandbox({ liveQuotes = false, visitor = false } = {}) {
+// With `accounts`, sign-in is the real one over the same in-memory table: the
+// invite keys are made up here and the email provider is absent.
+async function sandbox({ liveQuotes = false, visitor = false, accounts = false } = {}) {
   const here = process.cwd(),
     temp = fs.mkdtempSync(path.join(os.tmpdir(), 'league-check-'))
   const files = new Map()
@@ -33,6 +35,11 @@ async function sandbox({ liveQuotes = false, visitor = false } = {}) {
   )
   for (const [name, value] of shared.files) write(name, value)
   files.set('invite.txt', 'demo')
+  const invites = ['h', 'f'].map((c) => c.repeat(43))
+  files.set(
+    'keys.json',
+    JSON.stringify(invites.map((k) => crypto.createHash('sha256').update(k).digest('hex'))),
+  )
   const resolve = (fn) => path.resolve(here, fn)
   const { outputFiles } = await esbuild.build({
     entryPoints: ['cloud/handler.ts'],
@@ -45,9 +52,19 @@ async function sandbox({ liveQuotes = false, visitor = false } = {}) {
       {
         name: 'example-only',
         setup(build) {
-          build.onResolve({ filter: /^\.\/(db|auth)$/ }, ({ path }) => ({
-            path: path.slice(2),
-            namespace: 'example-only',
+          build.onResolve({ filter: /^\.\/(db|auth)$/ }, ({ path }) =>
+            accounts && path === './auth' ? undefined : { path: path.slice(2), namespace: 'example-only' },
+          )
+          build.onResolve({ filter: /^@aws-sdk\/client-cognito-identity-provider$/ }, () => ({
+            path: 'no-email',
+            namespace: 'no-email',
+          }))
+          build.onLoad({ filter: /.*/, namespace: 'no-email' }, () => ({
+            contents:
+              "const refuse=()=>{throw Object.assign(Error('No email accounts here'),{name:'NotAuthorizedException'})};" +
+              'export class CognitoIdentityProviderClient{async send(){refuse()}};' +
+              'export class SignUpCommand{};export class ConfirmSignUpCommand{};export class ResendConfirmationCodeCommand{};' +
+              'export class InitiateAuthCommand{};export class GetUserCommand{};export class ForgotPasswordCommand{};export class ConfirmForgotPasswordCommand{}',
           }))
           build.onLoad({ filter: /.*/, namespace: 'example-only' }, ({ path: k }) => {
             const contents =
@@ -58,7 +75,7 @@ async function sandbox({ liveQuotes = false, visitor = false } = {}) {
   return structuredClone(items.get(id)||null)
  }
  export async function write(id,rev,val,ttl=0){
-  if((items.get(id)?.rev||0)!==rev)throw Error('Changed')
+  if((items.get(id)?.rev||0)!==rev)throw Object.assign(Error('Changed'),${accounts ? "{name:'ConditionalCheckFailedException'}" : '{}'})
   items.set(id,{rev:rev+1,val:structuredClone(val)})
  }
  export async function mutate(id,create,fn){
@@ -117,9 +134,11 @@ async function sandbox({ liveQuotes = false, visitor = false } = {}) {
   global.__phoneFiles = files
   process.env.MAIN_ORIGIN = main
   process.env.TRADE_ORIGIN = trade
+  process.env.AUTH_CLIENT = 'local-client'
+  process.env.AUTH_SECRET = 'local-secret-for-tests-only'
   const { handler } = require(name)
   fs.rmSync(temp, { recursive: true, force: true })
-  async function run(domain, method, pathname, body, token = 'x'.repeat(43)) {
+  async function run(domain, method, pathname, body, token = 'x'.repeat(43), ip = '203.0.113.1') {
     if (![main, trade].includes(domain)) throw Error('Local test domains only')
     const url = new URL(pathname, domain)
     const r = await handler({
@@ -128,12 +147,12 @@ async function sandbox({ liveQuotes = false, visitor = false } = {}) {
       headers: { origin: domain, 'content-type': 'application/json' },
       body,
       cookies: ['__Host-compounder=' + token],
-      requestContext: { domainName: new URL(domain).hostname, http: { method } },
+      requestContext: { domainName: new URL(domain).hostname, http: { method, sourceIp: ip } },
     })
     const headers = { ...r.headers }
     const bytes = r.isBase64Encoded ? gunzipSync(Buffer.from(r.body, 'base64')) : Buffer.from(r.body)
     delete headers['content-encoding']
-    return { status: r.statusCode, headers, body: bytes }
+    return { status: r.statusCode, headers, body: bytes, cookies: r.cookies || [] }
   }
   async function route(context) {
     await context.route(/^https:\/\/(league|swap)\.example\.invalid\//, async (req) => {
@@ -143,6 +162,6 @@ async function sandbox({ liveQuotes = false, visitor = false } = {}) {
       await req.fulfill(result)
     })
   }
-  return { run, route, main, trade }
+  return { run, route, main, trade, invites }
 }
 module.exports = sandbox

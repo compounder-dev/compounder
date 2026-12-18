@@ -434,7 +434,7 @@ export function Account({ room, run, busy }: { room: RoomState; run: Props['run'
         </button>
       </form>
       <p>
-        The league sees this name, calls and your game results. Your email and wallet activity stay out of
+        The league sees this name, calls and your game results. Your mobile number and wallet activity stay out of
         the standings.
       </p>
       <button

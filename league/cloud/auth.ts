@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs'
 import { digest, cookieValue, matches } from './access'
 import { newClub, register, type Club } from './club'
 import { read, mutate, write } from './db'
+import { accounts, phoneOf, pinFault, type Profile } from './phone'
 export const namespace = 'club-v2'
 const auth = new CognitoIdentityProviderClient({})
 const ClientId = process.env.AUTH_CLIENT!,
@@ -25,6 +26,7 @@ const proof = (email: string) =>
     .digest('base64')
 const hashEmail = (email: string) => createHmac('sha256', secret).update(email).digest('hex')
 const sessionKey = (token: string) => 'session:' + digest(token)
+const numbers = accounts(secret)
 export async function authenticate(token: string) {
   if (!/^[\w-]{43}$/.test(token)) return null
   const session = (await read(sessionKey(token)))?.val
@@ -50,8 +52,71 @@ export async function leave(token: string) {
     s = await read(id)
   if (s) await write(id, s.rev, { invalid: true }, 1)
 }
+// Seats the member in the league and starts their session.
+async function open(member: Profile): Promise<Output> {
+  const identity = await mutate(namespace, newClub, (club) => {
+    const i = register(club, member)
+    return { id: club.members[i].id, epoch: club.members[i].epoch }
+  })
+  const sid = randomBytes(32).toString('base64url')
+  await write(sessionKey(sid), 0, identity, timeout)
+  return {
+    status: 200,
+    stage: 'play',
+    message: 'Signed in.',
+    cookie: cookieValue(sid).replace(/Max-Age=\d+/, 'Max-Age=' + timeout),
+  }
+}
+// Join with a name, a mobile number and a PIN, or come back with the number and
+// the PIN. No email and no code: the account is ready in one request.
+async function byPhone(x: any, ip: string): Promise<Output> {
+  const invalid = (message: string, stage?: string) => ({ status: 400, message, stage })
+  const phone = phoneOf(x.phone)
+  const pin = typeof x.pin === 'string' ? x.pin : ''
+  if (!phone) return invalid('Check your mobile number, with its country code.')
+  if (!(await withinBudget('auth:' + ip, 36, 120)))
+    return { status: 429, message: 'Give it a minute, then try again.' }
+  try {
+    if (x.action === 'join' && !(await numbers.exists(phone))) {
+      const invite = typeof x.invite === 'string' ? matches(x.invite, invitations) : -1
+      if (invite < 0) return invalid('Open the private signup link from the league host.')
+      const name = typeof x.name === 'string' ? x.name.trim() : ''
+      if (!name || name.length > 18 || /[\u0000-\u001f@]/.test(name))
+        return invalid('Choose a short public name for the league.')
+      const fault = pinFault(pin)
+      if (fault) return invalid(fault)
+      const room: Club = (await read(namespace))?.val || newClub()
+      if (invite === 0 && room.members.some((m) => m.host))
+        return invalid('The host has an account. Sign in instead.', 'signin')
+      if (invite !== 0 && room.members.filter((m) => !m.host).length >= 25)
+        return invalid('The 25 friend places are full.')
+      const made = await numbers.create(phone, pin, name, invite === 0)
+      if (made) return await open(made)
+    }
+    // A number that already has an account signs in, even from the invite link.
+    const member = await numbers.check(phone, pin)
+    if ('status' in member)
+      return x.action === 'join'
+        ? {
+            status: 400,
+            stage: 'signin',
+            message: 'That number already has an account. Sign in with its PIN.',
+          }
+        : member
+    return await open(member)
+  } catch (e: any) {
+    if (
+      e.name === 'Error' &&
+      ['The host already has an account.', 'All 25 friend places are taken.'].includes(e.message)
+    )
+      return invalid(e.message)
+    console.error('Phone account request failed', e.name)
+    return { status: 503, message: 'Account service is taking a break. Retry in a moment.' }
+  }
+}
 export async function account(x: any, ip: string): Promise<Output> {
   const action = x?.action
+  if (action === 'join' || action === 'enter') return byPhone(x, ip)
   const email = typeof x.email === 'string' ? x.email.trim().toLowerCase() : ''
   const password = typeof x.password === 'string' ? x.password : ''
   const code = typeof x.code === 'string' ? x.code.trim() : ''
@@ -143,16 +208,7 @@ export async function account(x: any, ip: string): Promise<Output> {
       epoch: 0,
       emailHash: hashEmail(attr.email.toLowerCase()),
     }
-    const identity = await mutate(namespace, newClub, (club) => {
-      const i = register(club, member)
-      return { id: club.members[i].id, epoch: club.members[i].epoch }
-    })
-    const sid = randomBytes(32).toString('base64url')
-    await write(sessionKey(sid), 0, identity, timeout)
-    return {
-      ...ok('play', 'Signed in.'),
-      cookie: cookieValue(sid).replace(/Max-Age=\d+/, 'Max-Age=' + timeout),
-    }
+    return await open(member)
   } catch (e: any) {
     if (e.name === 'UsernameExistsException')
       return invalid('Account already created. Sign in or reset your password.', 'signin')

@@ -56,22 +56,15 @@ async function fits(p, what) {
 
 async function entry(p, { main }, width, height) {
   const calls = []
-  let verified = false
   await p.route(main + '/api/auth', async (route) => {
     const data = route.request().postDataJSON()
     calls.push(data)
     const { action } = data
-    if (action === 'signin' && !verified)
+    if (action === 'enter')
+      return route.fulfill({ status: 400, json: { message: 'Wrong PIN. 4 tries left.' } })
+    if (action === 'signin')
       return route.fulfill({ status: 400, json: { message: 'Check your email and password.' } })
-    const next = {
-      signup: 'verify',
-      verify: 'signin',
-      resend: 'verify',
-      forgot: 'reset',
-      reset: 'signin',
-      signin: 'play',
-    }[action]
-    if (action === 'verify') verified = true
+    const next = { forgot: 'reset', reset: 'signin', join: 'play' }[action]
     return route.fulfill({ json: { message: action + ' complete', stage: next } })
   })
   await p.goto(main)
@@ -93,7 +86,15 @@ async function entry(p, { main }, width, height) {
     true,
     'Sign in below fold at ' + width,
   )
-  assert.equal(await field('password').getAttribute('autocomplete'), 'current-password')
+  // Coming back is a mobile number and a PIN, with the country read off the clock.
+  assert.deepEqual(await p.locator('form input').evaluateAll((all) => all.map((x) => x.name)), [
+    'phone',
+    'pin',
+  ])
+  assert.match(await p.locator('.country span').innerText(), /\+27$/)
+  assert.equal(await field('phone').getAttribute('inputmode'), 'tel')
+  assert.equal(await field('pin').getAttribute('inputmode'), 'numeric')
+  assert.equal(await field('pin').getAttribute('autocomplete'), 'current-password')
   if (width === 1280) {
     await p.emulateMedia({ contrast: 'more' })
     assert.equal(await p.locator('.spectrum').isVisible(), false)
@@ -104,19 +105,41 @@ async function entry(p, { main }, width, height) {
   await p.getByRole('dialog').waitFor()
   await p.keyboard.press('Escape')
   await p.getByRole('dialog').waitFor({ state: 'hidden' })
-  await field('email').fill(email)
-  await field('password').fill(pass)
-  await click(p, 'Show password')
-  assert.equal(await field('password').getAttribute('type'), 'text')
-  await click(p, 'Hide password')
-  assert.equal(await field('password').getAttribute('type'), 'password')
-  await field('password').press('Enter')
-  await p.getByText('Check your email and password.', { exact: true }).waitFor()
+  // A number goes in the way it is dialled at home. The zero and the spaces are dropped.
+  await field('phone').pressSequentially('082 123 4567')
+  assert.equal(await field('phone').inputValue(), '821234567')
+  await click(p, 'Show PIN')
+  assert.equal(await field('pin').getAttribute('type'), 'text')
+  await click(p, 'Hide PIN')
+  assert.equal(await field('pin').getAttribute('type'), 'password')
+  // The fourth digit sends it. A wrong PIN is cleared for another go.
+  await field('pin').pressSequentially('9041')
+  await p.getByText('Wrong PIN. 4 tries left.', { exact: true }).waitFor()
+  assert.deepEqual(calls.at(-1), { phone: '+27821234567', pin: '9041', action: 'enter' })
+  assert.equal(await field('pin').inputValue(), '')
   assert.equal(
     await p.locator('#err').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight + 1),
     true,
   )
   assert.equal(await p.locator('form .commit').isEnabled(), true)
+  await fits(p, 'wrong PIN')
+  // A number written whole picks its own country.
+  await field('phone').fill('+264 81 123 4567')
+  assert.match(await p.locator('.country span').innerText(), /\+264$/)
+  assert.equal(await field('phone').inputValue(), '811234567')
+  await field('country').selectOption('ZA')
+  assert.match(await p.locator('.country span').innerText(), /\+27$/)
+  // Accounts made with an email still sign in and recover the way they did.
+  await click(p, 'Use email')
+  await state('email')
+  assert.equal(await field('password').getAttribute('autocomplete'), 'current-password')
+  await field('email').fill(email)
+  await field('password').fill(pass)
+  await click(p, 'Show password')
+  assert.equal(await field('password').getAttribute('type'), 'text')
+  await click(p, 'Hide password')
+  await field('password').press('Enter')
+  await p.getByText('Check your email and password.', { exact: true }).waitFor()
   await click(p, 'Forgot password?')
   await state('forgot')
   assert.equal(await field('email').inputValue(), email)
@@ -127,8 +150,11 @@ async function entry(p, { main }, width, height) {
   await field('code').fill(code)
   await field('password').fill(pass)
   await click(p, 'Save password')
-  await state('signin')
+  await state('email')
   assert.equal(await field('password').inputValue(), '')
+  await click(p, 'Use mobile number')
+  await state('signin')
+  assert.equal(await field('phone').inputValue(), '811234567')
   await click(p, 'Create account')
   await state('signup')
   assert.ok(await field('invite').isVisible())
@@ -137,27 +163,43 @@ async function entry(p, { main }, width, height) {
     await state('signup')
     assert.equal(new URL(p.url()).hash, '')
     assert.equal(await field('invite').count(), 0)
+    // From the host's link, joining is three fields and nothing to wait for.
+    assert.deepEqual(await p.locator('form input').evaluateAll((all) => all.map((x) => x.name)), [
+      'name',
+      'phone',
+      'pin',
+    ])
   } else {
     await field('invite').fill(main + '/#join=' + invitation)
   }
-  await field('email').fill(email)
   await field('name').fill('Alex')
-  await field('password').fill(pass)
-  await click(p, 'Create account')
-  await state('verify')
-  assert.equal(calls.at(-1).invite, invitation)
-  await click(p, 'Resend code')
-  await p.getByText('resend complete', { exact: true }).waitFor()
-  await field('code').fill(code)
+  await field('phone').fill('082 123 4567')
+  // A new PIN can be read back before it is kept.
+  assert.equal(await field('pin').getAttribute('type'), 'text')
+  await field('pin').pressSequentially('25x80')
+  assert.equal(await field('pin').inputValue(), '2580')
+  assert.equal(
+    await p.locator('form .commit').evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight + 1),
+    true,
+    'Create account below fold at ' + width,
+  )
   const nextPage = p.waitForEvent('framenavigated', (frame) => frame === p.mainFrame())
-  await click(p, 'Verify email')
+  await click(p, 'Create account')
   await nextPage
   await p.waitForURL(main + '/?play=' + (width <= 390 ? 'run' : '1'))
   assert.deepEqual(
     calls.map((x) => x.action),
-    ['signin', 'forgot', 'reset', 'signup', 'resend', 'verify', 'signin'],
+    ['enter', 'signin', 'forgot', 'reset', 'join'],
   )
-  assert.ok(calls.every((x) => x.email === email && (x.action === 'signup' || !('invite' in x))))
+  assert.deepEqual(calls.at(-1), {
+    name: 'Alex',
+    phone: '+27821234567',
+    pin: '2580',
+    action: 'join',
+    invite: invitation,
+  })
+  // The number is kept on this phone, so coming back is only a PIN.
+  assert.equal(await field('phone').inputValue(), '821234567')
 }
 
 async function drag(p, rail, from, to, cancel = false) {
@@ -263,7 +305,7 @@ async function main() {
     for (const [width, height] of sizes) await within(browser, member, width, height, game)
     console.log(
       (process.env.BROWSER || 'chromium') +
-        ' entry, recovery, invite, navigation, wallet and responsive layouts passed at ' +
+        ' entry by mobile number, email recovery, invite, navigation, wallet and responsive layouts passed at ' +
         sizes.map(([x]) => x).join(', ') +
         'px.',
     )

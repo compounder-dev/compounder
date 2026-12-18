@@ -344,13 +344,55 @@ input::placeholder {
 input::-ms-reveal {
   display: none;
 }
-input[name='code'] {
+input[name='code'],
+input[name='pin'] {
   font-size: 23px;
   letter-spacing: 0.25em;
   font-variant-numeric: tabular-nums;
 }
-input[name='code']::placeholder {
+input[name='code']::placeholder,
+input[name='pin']::placeholder {
   color: #978c82;
+}
+input[name='phone'] {
+  font-size: 18px;
+  font-weight: 520;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+input[name='phone']::placeholder {
+  color: #978c82;
+  font-weight: 460;
+}
+/* The country in front of a number. The phone's own picker sits over it, unseen. */
+.country {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  margin-left: -6px;
+  padding: 0 11px 0 9px;
+  border-radius: 12px;
+  background: #6b3b1b12;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.country select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+.country:focus-within {
+  box-shadow: 0 0 0 2px #b8461a;
 }
 .eye {
   min-width: 44px;
